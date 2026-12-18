@@ -1,0 +1,142 @@
+# RV2 Designs — portfolio
+
+A hand-built portfolio for **RV2 Designs** — Rishi Vijay Vishwakarma (design, build and search) and Rinu Vishwakarma (senior developer) — Mumbai. The site presents **Web design, SEO & AEO**, with four builds: two live client projects (both still labelled “Under construction”) and two self-initiated concept studies.
+
+No framework, no build step, no analytics, no trackers, no cookie banner. Every page works from a static host and from `file://`.
+
+## Pages and routes
+
+| Route | Purpose | Indexable |
+| --- | --- | --- |
+| `/` (`index.html`) | Main portfolio: four builds, standard, themes, process, pricing, studio, contact form | Yes |
+| `/case-study/thryd/` | THRYD. — Third Eye case study | Yes |
+| `/website-audit/` | Website Health Check: six-question scorecard, fixes and lead form | Yes |
+| `/work/hotel-pinewake/` | Fictional Hotel Pinewake concept | No (`noindex, nofollow`) |
+| `/work/slow-beam-coffee/` | Slow Beam Coffee concept | No (`noindex, nofollow`) |
+| `/404.html` | Not-found page; links back to the home page and health check | Not indexable |
+
+`robots.txt` and `sitemap.xml` list the three indexable pages only. `robots.txt` works on a custom domain; GitHub Pages project sites do not serve a project-level `robots.txt` at the host root. The sitemap remains valid at its project URL and can be submitted in Search Console.
+
+## Deployment
+
+- **Repository:** `https://github.com/rv2hex/RV2designs` (local branch `main`, remote `origin` configured; push/Pages activation happen after QA).
+- **Current base URL:** `https://rv2hex.github.io/RV2designs/`.
+- **One base for everything:** canonical links, Open Graph/Twitter URLs and images, JSON-LD (`@id`, `url`, `image`, `logo`), `robots.txt`, `sitemap.xml`, social previews and the `404.html` links all use that base. Client project links (`PK_kadka_interiors`, `THRYD`) stay separate.
+
+### Owner deployment steps
+
+1. Push `main` to `origin`, then enable **Settings → Pages → Deploy from a branch → `main` / `/ (root)`**.
+2. Confirm the three indexable pages return 200 at `/RV2designs/`, `/RV2designs/case-study/thryd/` and `/RV2designs/website-audit/`; check `/RV2designs/404.html` or an unknown path for the custom 404.
+3. **Custom domain (recommended):** add the domain in Pages and add a `CNAME` file at the repo root. Replace the exact base string everywhere in the project:
+
+   `https://rv2hex.github.io/RV2designs/` → `https://your-domain.example/` (keep the trailing slash).
+
+   That one find-and-replace updates canonical URLs, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt` and the 404 links. Then submit `https://your-domain.example/sitemap.xml` in Google Search Console and request indexing for the three pages. Client names and links are unaffected.
+4. On project pages without a custom domain, submit `https://rv2hex.github.io/RV2designs/sitemap.xml` directly in Search Console and remember that `/robots.txt` resolves to the host root, not this project. A custom domain is the clean fix for `robots.txt`.
+5. Check `/website-audit/` after deployment with `?site=` traffic or a manual run; the optional PageSpeed key uses the visitor's browser to call Google.
+
+## What changed in this pass
+
+### 1. Crawlability and metadata
+
+- Hero and meta headline rephrased from the awkward “Web design, SEO & AEO that earns the first call” to **“Web design, SEO & AEO built to earn the first call.”**; `og.jpg` regenerated with the same wording and the rupee glyph fixed.
+- Added `robots.txt`, `sitemap.xml` and `404.html`; noindex concept pages stay out of both.
+- Canonicals, `og:url`, `og:image`, `twitter:image` and structured data use the new `/RV2designs/` base.
+- JSON-LD on the home page is a `@graph` with `WebSite` and `ProfessionalService` (with `image`, `logo`, `@id`, sameAs and no invalid worldwide `areaServed`). The THRYD. case study carries an `Article`/`CreativeWork` schema with its own `image`, publisher `logo`, `isPartOf` WebSite, author, about and mentions.
+- Self-hosted Latin-subset WOFF2 fonts with `font-display: swap`; Google Fonts links and preconnects removed. HTTP(S) pages preload the active display font via a small head script; `file://` skips preloading because Chrome blocks CORS font preloads there. Fraunces keeps only the weights in use (400 / 600 / 700 and italic 400) and the axes the CSS uses (`opsz`, `SOFT`, `WONK`).
+- `assets/fonts/OFL-NOTICE.md` records the font copyrights and SIL OFL 1.1 licence.
+
+### 2. Honesty and naming
+
+- **Hotel Odisej is gone.** The third build is **Hotel Pinewake**, an openly fictional hotel concept. It uses `.example` email addresses, demo booking copy, no real phone numbers or live booking/social links, placeholder Unsplash photography with credits, and a “Not affiliated with Hotel Odisej or any real hotel” footer. Credits are in `work/hotel-pinewake/PHOTO-CREDITS.md`.
+- The comparison table is framed as “In my experience — not a survey” with a caveat rather than unsourced market ranges.
+- The client work keeps its real status: P.S. Kadka Interior and THRYD. are both live and still labelled “Under construction”. No testimonial or finished-client claim is invented.
+- The GitHub repo was renamed to **`rv2hex/THRYD`** and the lowercase local asset, theme and CSS identifiers use `thryd`. The client checkout remote now points at `https://github.com/rv2hex/THRYD.git`. GitHub redirects the old repository URL, but the old Pages URL (`…github.io/THYRD.777/`) now returns 404; the storefront is live at `https://rv2hex.github.io/THRYD/`. Portfolio links and the case study schema use the new URL. Any external links still pointing at `/THYRD.777/` need updating.
+- Real measured results replace filler proof for the two live clients (mobile Lighthouse on 18 Dec 2026): P.S. Kadka Interior **99 / 100 / 100 / 100**; THRYD. **67 / 96 / 100 / 100**. The THRYD. case study states its current LCP/accessibility gap and what the next pass targets.
+
+### 3. Assets, video and themes
+
+- Removed unused files: `assets/img/thyrd/*`, unused THRYD gallery exports (`thryd-collection.webp`, `thryd-contact.webp`, `thryd-lookbook.webp`) and `touch-purple.png`.
+- SVGs optimised with SVGO (multipass, precision 1): logos are about 5.8 KB each and favicons about 1.1 KB each.
+- Hotel page no longer embeds base64 fonts; it reuses the shared self-hosted WOFF2 files.
+- Tall screenshots stay lazy-loaded below the fold. All images carry `decoding="async"`; only the first main cover (`pk-top.webp`) has `fetchpriority="high"`.
+- `coffee-crop.mp4` is H.264 720p (1136×720, CRF 28, faststart, about 2.0 MB, down from about 6.2 MB). Mobile / Save-Data / 2G gets `coffee-crop-480.mp4` (CRF 30, about 0.9 MB) chosen in JS so phones never fetch the 720p file. Both sit behind `preload="metadata"`.
+- Gallery and Dusk assets: the active favicon and `touch-*` links are switched in `main.js` only when a theme is chosen; proof-card previews are separate lazy-loaded thumbnail images. No Gallery/Dusk theme asset is preloaded up front.
+
+### 4. Conversion path
+
+- A short contact brief on the main page collects **name, business, budget range and what they sell**; it routes to WhatsApp (or email) with the brief prefilled.
+- “Free audit” is now **Website Health Check**; `/website-audit/` keeps its route for continuity. The six answers and computed score are passed into the lead form and into the fallback message/email; the result region is `role="status"` with `aria-live="polite"` and receives keyboard focus after scoring.
+- Main page navigation includes **Process** on both desktop and mobile (five-step sequence with section numbering 01–08); the health-check page links back and across.
+- Optional form endpoints are intentionally empty constants until an owner provides them:
+  - `CONTACT_ENDPOINT` in `assets/js/main.js`
+  - `LEAD_ENDPOINT` in `assets/js/audit.js`
+  - `PAGESPEED_KEY` in `assets/js/audit.js` (optional PageSpeed Insights API key)
+  With endpoints empty, both forms use the tested WhatsApp/email handoff and store nothing. Paste a Formspree-compatible URL into either constant to enable server-side delivery; test one real submission before announcing it. The PageSpeed line stays silent on a missing key or failed request.
+
+### 5. Accessibility and QA
+
+- Contrast tokens were strengthened across all three themes. Automated contrast checks pass across Archive, Gallery and Dusk default states plus the contact-status and health-check result/lead states (including `.fine`, `.cover-tag--soft`, `.stat` and the case-study stat band `#fff` on `#e4002b`); Slow Beam and all non-overlay hotel text also pass, and the hotel header over its darkened hero image was checked against rendered pixels.
+- Health-check results announce and focus correctly; both forms have live status text, native validation and visible focus styles.
+- All screenshot alts are descriptive and matched to the regenerated captures. The Hotel Pinewake top, tall and mobile screenshots and the `og.jpg` card were regenerated for this pass.
+- `404.html` uses the site's Archive styling and needs no server-side routing.
+
+### Known owner actions and limits
+
+- **Deploy:** push `main`, enable GitHub Pages, and verify the new URL (not done yet).
+- **Forms:** no real Formspree/Netlify credentials are included; fallback works from the browser, server-side delivery needs an endpoint.
+- **Client sign-off:** a real THRYD./PK quote or finished-launch claim needs the client's approval; until then both stay “Under construction”. The measured Lighthouse scores are dated snapshots, not guarantees.
+- **Custom domain + Search Console:** needed for a root `robots.txt`, branded canonical URLs and sitemap submission.
+- **THRYD. rename:** completed on GitHub and Pages is built at `https://rv2hex.github.io/THRYD/`; update external links/business profiles that still point at `/THYRD.777/`.
+
+## Mobile Lighthouse QA (19 Dec 2026)
+
+Local static server (`http://127.0.0.1:8765`), Lighthouse 13.9.0 mobile preset with simulated throttling. Scores out of 100.
+
+| Route | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| `/` | 72 → **95** | 100 → **100** | 100 → **100** | 100 → **100** |
+| `/case-study/thryd/` | 99 → **99** | 96 → **100** | 100 → **100** | 100 → **100** |
+| `/website-audit/` | 99 → **98** (3-run median; range 95–99) | 100 → **100** | 100 → **100** | 100 → **100** |
+
+After metrics: home FCP 1.9 s, LCP 1.9 s, TBT 200 ms, CLS 0, 850 KiB; case study FCP/LCP 1.7 s, TBT 0 ms, CLS 0.013, 507 KiB; health check FCP/LCP 1.7 s, TBT 100 ms on the latest run (0–230 ms range), CLS 0, 184 KiB. Audit-page TBT varies between local runs; no audit code path changed in the last pass. No external requests were recorded on any of the three pages.
+
+## Design direction
+
+- Editorial/print-catalogue structure, not a SaaS landing page.
+- **Archive (default):** Space Grotesk display, Karla working sans, sage paper, forest ink, pine accent.
+- **Gallery:** Fraunces display and italic emphasis, Karla working sans, chalk paper, near-black ink, vermilion accent.
+- **Dusk:** Playfair Display display, Karla working sans, near-black paper, warm bone, brass accent.
+- **THRYD. case study:** Archivo Black, Cormorant Garamond and Inter on bone, ink and signal red.
+- **Hotel Pinewake concept:** Fraunces and Karla on cream, olive, navy and sand.
+- **Slow Beam Coffee concept:** Fraunces and Archivo on stone/cream, coffee brown and green.
+- Sharp corners, hairline rules, generous white space, real screenshots rather than device mockups, restrained motion (reveals, moving plate, mobile menu, radial palette wipe). Snapshot mode (`?snapshot`) disables entrance states for visual review; reduced motion is respected.
+
+## Files
+
+```
+index.html                          Main portfolio
+assets/css/style.css                Main design system, themes and responsive rules
+assets/js/main.js                   Themes, nav, reveals, contact brief, clock
+website-audit/index.html            Website Health Check
+assets/js/audit.js                  Scorecard, optional PageSpeed, lead handoff
+case-study/thryd/index.html         THRYD. case study
+case-study/thryd/case.css           Case-study layout and type specimens
+work/hotel-pinewake/                Fictional Hotel Pinewake concept (HTML/CSS/JS, images, credits)
+work/slow-beam-coffee/              Slow Beam Coffee concept (film, demo bag)
+assets/img/                         Logos, favicons, touch icons, screenshots, OG card
+assets/fonts/                       Self-hosted WOFF2 subsets, fonts.css, OFL-NOTICE.md
+robots.txt, sitemap.xml, 404.html   Crawl and not-found files
+```
+
+## Provenance and credits
+
+- **Design and build:** Rishi Vijay Vishwakarma, RV2 Designs, Mumbai — [GitHub](https://github.com/rv2hex).
+- **Senior developer:** Rinu Vishwakarma, RV2 Designs — [GitHub](https://github.com/RinuVishwakarma), [LinkedIn](https://www.linkedin.com/in/rinu-vishwakarma-57120a19b).
+- **Client work:** P.S. Kadka Interior (`PK_kadka_interiors`) and THRYD. — Third Eye (`THRYD`). THRYD. is a pro bono, full-scope engagement; orders are composed on the site and finished on WhatsApp, with no payment gateway.
+- **Screenshots:** live captures for P.S. Kadka Interior and THRYD.; local concept captures for Hotel Pinewake and Slow Beam Coffee. THRYD. garment cutouts and the label mark were supplied by THRYD.; contact and lookbook crops are labelled in the case study.
+- **Hotel Pinewake:** fictional concept; placeholder Unsplash photography, including the contributions of Unsplash photographers credited by URL in `work/hotel-pinewake/PHOTO-CREDITS.md`. Not commissioned by or affiliated with Hotel Odisej or any real hotel. The site is not a real booking service.
+- **Slow Beam Coffee:** concept for a fictional Providence roaster; checkout is a demo that sends and charges nothing.
+- **OG images:** `assets/img/og.jpg` (1200×630) composes the four current screenshots in the Archive palette; `assets/img/case/thryd-og.jpg` is the THRYD. card.
+- **Fonts:** Space Grotesk, Playfair Display, Karla, Fraunces, Archivo, Archivo Black, Cormorant Garamond and Inter, self-hosted as Latin subsets under SIL OFL 1.1; see `assets/fonts/OFL-NOTICE.md`.
+- **Contact:** `rv2xx699@gmail.com`, WhatsApp `+91 99872 79570`, Mumbai (Kandivali West). Instagram [@rv2designs](https://www.instagram.com/rv2designs/), GitHub [rv2hex](https://github.com/rv2hex).

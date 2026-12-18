@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slow Beam Coffee — small-batch beans, roasted in Providence</title>
+  <meta name="description" content="Slow Beam roasts five small-batch coffees a week in Providence and ships the same afternoon. A roast date on the bag, not a best-before.">
+  <meta name="theme-color" content="#F2ECE1">
+  <meta property="og:title" content="Slow Beam Coffee — a roast date, not a best-before">
+  <meta property="og:description" content="Five small-batch roasts a week, shipped the same afternoon from Providence.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/poster.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317120E'/%3E%3Cpath d='M8 26 L20 6 H26 L14 26 Z' fill='%23146B45'/%3E%3C/svg%3E">
+      
+  <script>
+    (function () {
+      // Preload the display font over HTTP(S); skip on file:// where CORS blocks font preloads.
+      if (!/^https?:$/.test(location.protocol)) return;
+      var preloadFont = document.createElement("link");
+      preloadFont.rel = "preload";
+      preloadFont.href = "../../assets/fonts/archivo-400-600.woff2";
+      preloadFont.as = "font";
+      preloadFont.type = "font/woff2";
+      preloadFont.crossOrigin = "anonymous";
+      document.head.appendChild(preloadFont);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="sr-only" role="status" aria-live="polite" id="bag-status"></p>
+
+  <header class="site-head">
+    <a class="wordmark" href="#top" aria-label="Slow Beam Coffee, home">
+      <svg class="beam" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 L10 0 H14.5 L6.5 14 Z"/></svg>
+      <span>Slow&nbsp;Beam</span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#shop">Roasts</a></li>
+      </ul>
+    </nav>
+    <a class="head-skip" href="#shop" aria-label="Skip to the shop"><span class="hs-long">Skip to the shop</span><span class="hs-short">Shop</span><span aria-hidden="true">→</span></a>
+    <button class="cart-toggle" aria-expanded="false" aria-controls="cart">
+      Bag <span class="bag-count">0</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ── Hero: the tape, full-screen, scrubbed by scroll ──── -->
+    <section class="reel" id="reel" aria-labelledby="reel-title">
+      <div class="reel-sticky">
+        <video id="tape" class="reel-video" width="1136" height="720"
+               poster="assets/poster.jpg" muted playsinline preload="metadata" aria-hidden="true">
+          <source data-src-desktop="assets/coffee-crop.mp4" data-src-mobile="assets/coffee-crop-480.mp4" type="video/mp4">
+        </video>
+
+        <div class="reel-ui">
+          <header class="reel-top">
+            <div class="reel-heading">
+              <p class="kicker kicker-dark">Slow Beam · the tape</p>
+              <h1 id="reel-title">Ten seconds, cherry to cup.</h1>
+              <p class="reel-sub">One take, five chapters. Your scroll runs the tape — forward, then back.</p>
+            </div>
+            <p class="reel-hint" aria-hidden="true">Scroll <span class="hint-arrow">↓</span></p>
+          </header>
+
+          <div class="reel-mid">
+            <ol class="chapters">
+              <li class="chapter active" data-at="0">
+                <h3 class="ch-title">Brew</h3>
+                <p class="ch-desc">Ninety-three degrees, a medium grind, three and a half minutes. The kettle goes in slow spirals over the bed — never straight down the middle. This is the cup we taste every batch against.</p>
+              </li>
+              <li class="chapter" data-at="0.25">
+                <h3 class="ch-title">Sort</h3>
+                <p class="ch-desc">Every lot passes three pairs of hands before it is weighed. Floaters, chips and off-colour beans go into the reject bucket; what stays is dense, even and sweet. Slow, boring work — which is exactly the point.</p>
+              </li>
+              <li class="chapter" data-at="0.48">
+                <h3 class="ch-title">Dry</h3>
+                <p class="ch-desc">Fourteen days on raised beds, turned by hand every three hours so nothing ferments unevenly. The cherry drops from deep red to raisin brown while the bean inside keeps its sugar for the roast to find.</p>
+              </li>
+              <li class="chapter" data-at="0.68">
+                <h3 class="ch-title">Grow</h3>
+                <p class="ch-desc">Between 1,500 and 2,000 metres, where cool nights ripen cherries slowly and pack more sugar into every bean. We go back to the same farms every harvest — same slopes, same hands, better coffee each year.</p>
+              </li>
+              <li class="chapter" data-at="0.87">
+                <h3 class="ch-title">Cup</h3>
+                <p class="ch-desc">We drink it six days off roast, the week sweetness peaks. Order small, order often — the bag in your kitchen should never be older than the one on our cupping table.</p>
+              </li>
+            </ol>
+
+          </div>
+
+          <a class="reel-skip" href="#shop">Skip to the shop <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Shop: five real roasts ────────────────────────────── -->
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">
+            <svg class="beam" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 L10 0 H14.5 L6.5 14 Z"/></svg>
+            Roasted 11 December
+          </p>
+          <h2 id="shop-title">This week's five roasts</h2>
+          <p class="sec-note">Orders before 2 p.m. ship the same day. Free delivery in Providence over $40.</p>
+        </header>
+
+        <ul class="cards">
+          <li class="card card--wide reveal" style="--i:0">
+            <figure class="card-media">
+              <img src="assets/bag-echemo.webp" width="900" height="1125"
+                   loading="lazy" decoding="async"
+                   alt="Black coffee bag with an orange label: Echemo, Ethiopia">
+            </figure>
+            <div class="card-body">
+              <p class="card-meta">Ethiopia · washed · Jimma</p>
+              <h3 class="card-name">Echemo</h3>
+              <p class="card-notes">Floral, white tea, stone fruits</p>
+              <div class="card-buy">
+                <span class="card-price">$22 <small>/ 250 g</small></span>
+                <button class="btn btn-ghost" data-add data-id="echemo" data-name="Echemo" data-price="22">Add to bag</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--i:1">
+            <figure class="card-media">
+              <img src="assets/bag-ngerwe.webp" width="900" height="1125"
+                   loading="lazy" decoding="async"
+                   alt="Black coffee bag with a white label: Ngerwe, Kenya">
+            </figure>
+            <div class="card-body">
+              <p class="card-meta">Kenya · washed · Nyeri</p>
+              <h3 class="card-name">Ngerwe</h3>
+              <p class="card-notes">Plum, blackberries, blackcurrant</p>
+              <div class="card-buy">
+                <span class="card-price">$24 <small>/ 250 g</small></span>
+                <button class="btn btn-ghost" data-add data-id="ngerwe" data-name="Ngerwe" data-price="24">Add to bag</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--i:2">
+            <figure class="card-media">
+              <img src="assets/bag-nacimiento.webp" width="900" height="1125"
+                   loading="lazy" decoding="async"
+                   alt="Black coffee bag with a light blue label: Nacimiento, Honduras">
+            </figure>
+            <div class="card-body">
+              <p class="card-meta">Honduras · washed · Santa Bárbara</p>
+              <h3 class="card-name">Nacimiento</h3>
+              <p class="card-notes">Red berries, herbal, chocolate</p>
+              <div class="card-buy">
+                <span class="card-price">$21 <small>/ 250 g</small></span>
+                <button class="btn btn-ghost" data-add data-id="nacimiento" data-name="Nacimiento" data-price="21">Add to bag</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--i:3">
+            <figure class="card-media">
+              <img src="assets/bag-tatmara.webp" width="900" height="1125"
+                   loading="lazy" decoding="async"
+                   alt="Black coffee bag with a pale yellow label: Tatmara, Ethiopia">
+            </figure>
+            <div class="card-body">
+              <p class="card-meta">Ethiopia · natural · Kaffa</p>
+              <h3 class="card-name">Tatmara</h3>
+              <p class="card-notes">Citrus, floral, stone fruits</p>
+              <div class="card-buy">
+                <span class="card-price">$23 <small>/ 250 g</small></span>
+                <button class="btn btn-ghost" data-add data-id="tatmara" data-name="Tatmara" data-price="23">Add to bag</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card reveal" style="--i:4">
+            <figure class="card-media">
+              <img src="assets/bag-piringos.webp" width="900" height="1125"
+                   loading="lazy" decoding="async"
+                   alt="Black coffee bag with a white label: Los Pirineos, El Salvador">
+            </figure>
+            <div class="card-body">
+              <p class="card-meta">El Salvador · washed · Usulután</p>
+              <h3 class="card-name">Los Pirineos</h3>
+              <p class="card-notes">Dark chocolate, hazelnuts, dried fruit</p>
+              <div class="card-buy">
+                <span class="card-price">$22 <small>/ 250 g</small></span>
+                <button class="btn btn-ghost" data-add data-id="piringos" data-name="Los Pirineos" data-price="22">Add to bag</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <svg class="beam beam-lg" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 L10 0 H14.5 L6.5 14 Z"/></svg>
+        <p class="foot-word">Slow Beam</p>
+        <p class="foot-tag">Coffee roasted in Providence since 2019.</p>
+      </div>
+      <nav class="foot-col" aria-label="Shop">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="#shop">This week's roasts</a></li>
+          <li><a href="#shop">Subscriptions</a></li>
+          <li><a href="#shop">Gift cards</a></li>
+          <li><a href="mailto:hello@slowbeam.example?subject=Wholesale">Wholesale</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <h3>Visit</h3>
+        <ul>
+          <li>41 Dexter St, Providence RI</li>
+          <li>Tue–Sun, 7 a.m.–3 p.m.</li>
+          <li><a href="mailto:hello@slowbeam.example">hello@slowbeam.example</a></li>
+        </ul>
+      </div>
+      <nav class="foot-col" aria-label="Elsewhere">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="#reel">The tape</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap foot-base">
+      <p>© 2026 Slow Beam Coffee Roasters</p>
+      <p>No pods. Ever.</p>
+    </div>
+  </footer>
+
+  <!-- ── Bag drawer ─────────────────────────────────────────── -->
+  <div class="drawer-backdrop" data-close></div>
+  <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header class="drawer-head">
+      <h2 id="cart-title">Your bag</h2>
+      <button class="drawer-close" data-close aria-label="Close bag">×</button>
+    </header>
+    <p class="drawer-empty">Nothing in the bag yet — <a href="#shop" data-close>the roasts are below</a>.</p>
+    <ul class="cart-items"></ul>
+    <footer class="drawer-foot">
+      <p class="subtotal">Subtotal <strong>$0.00</strong></p>
+      <button class="btn btn-primary" id="checkout" disabled>Checkout</button>
+      <p class="drawer-status" role="status"></p>
+    </footer>
+  </aside>
+</body>
+</html>

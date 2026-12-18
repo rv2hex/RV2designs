@@ -1,0 +1,7 @@
+# RV2 Designs
+# GitHub Pages project sites do not serve a root robots.txt at the hostname.
+# This file works when the site is served from a custom domain; see README.md.
+User-agent: *
+Allow: /
+
+Sitemap: https://rv2hex.github.io/RV2designs/sitemap.xml

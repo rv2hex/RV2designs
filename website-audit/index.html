@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="archive">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Website Health Check — Instant Score | RV2</title>
+<meta name="description" content="Website health check: answer six questions and get an instant score, the issues costing you enquiries, and the one fix worth doing first. No signup, no call.">
+<meta name="theme-color" content="#e6e8de">
+<meta name="author" content="RV2 Designs — Rishi Vijay Vishwakarma &amp; Rinu Vishwakarma">
+<link rel="canonical" href="https://rv2hex.github.io/RV2designs/website-audit/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website Health Check — Instant Score | RV2">
+<meta property="og:description" content="Website health check: answer six questions and get an instant score, the issues costing you enquiries, and the one fix worth doing first. No signup, no call.">
+<meta property="og:url" content="https://rv2hex.github.io/RV2designs/website-audit/">
+<meta property="og:image" content="https://rv2hex.github.io/RV2designs/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RV2 website health check — six questions and an instant score out of 100.">
+<meta property="og:site_name" content="RV2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website Health Check — Instant Score | RV2">
+<meta name="twitter:description" content="Website health check: answer six questions and get an instant score, the issues costing you enquiries, and the one fix worth doing first. No signup, no call.">
+<meta name="twitter:image" content="https://rv2hex.github.io/RV2designs/assets/img/og.jpg">
+<meta name="twitter:image:alt" content="RV2 website health check — six questions and an instant score out of 100.">
+
+<link rel="icon" id="theme-favicon" href="../assets/img/favicon-archive.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" id="theme-touch" href="../assets/img/touch-archive.png">
+<script>
+  (function () {
+    // Preload the display font over HTTP(S); skip on file:// where CORS blocks font preloads.
+    if (!/^https?:$/.test(location.protocol)) return;
+    var preloadFont = document.createElement("link");
+    preloadFont.rel = "preload";
+    preloadFont.href = "../assets/fonts/space-grotesk-400.woff2";
+    preloadFont.as = "font";
+    preloadFont.type = "font/woff2";
+    preloadFont.crossOrigin = "anonymous";
+    document.head.appendChild(preloadFont);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  if (new URLSearchParams(location.search).has('snapshot')) root.classList.add('is-snapshot');
+  var colors = { gallery: '#f2efe7', dusk: '#151612', archive: '#e6e8de' };
+  var theme = root.getAttribute('data-theme') || 'archive';
+  try {
+    var saved = localStorage.getItem('rv2-remake-theme');
+    if (saved && colors[saved]) theme = saved;
+  } catch (e) {}
+  if (!colors[theme]) theme = 'archive';
+  root.setAttribute('data-theme', theme);
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', colors[theme]);
+  var icon = document.getElementById('theme-favicon');
+  if (icon) icon.setAttribute('href', icon.getAttribute('href').replace(/favicon-[a-z]+\.svg/, 'favicon-' + theme + '.svg'));
+  var touch = document.getElementById('theme-touch');
+  if (touch) touch.setAttribute('href', touch.getAttribute('href').replace(/touch-[a-z]+\.png/, 'touch-' + theme + '.png'));
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Website Health Check",
+  "description": "Answer six questions and get an instant website health score, with the fixes worth doing first.",
+  "url": "https://rv2hex.github.io/RV2designs/website-audit/",
+  "isPartOf": { "@type": "WebSite", "name": "RV2", "url": "https://rv2hex.github.io/RV2designs/" },
+  "about": "Website quality assessment for small businesses, covering the basics behind SEO and AEO"
+}
+</script>
+
+<style>
+  /* Audit page only. Everything else comes from style.css — this block uses
+     the same tokens (paper / ink / muted / line / accent) so the tool reads as
+     part of the portfolio rather than a widget dropped onto it. */
+  .aud-hero { padding-block: clamp(120px, 15vw, 190px) clamp(28px, 4vw, 54px); }
+  .aud-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.02;
+    font-size: clamp(2.6rem, 7.4vw, 5.4rem);
+    letter-spacing: -0.02em;
+    max-width: 15ch;
+    margin-block: 20px 22px;
+  }
+  .aud-hero h1 em { font-style: italic; color: var(--accent); }
+  .aud-lead { max-width: 64ch; color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
+
+  .aud-wrap { padding-bottom: clamp(74px, 9.4vw, 146px); }
+  .aud-panel {
+    max-width: 880px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: clamp(22px, 4vw, 46px);
+  }
+  .aud-panel h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .aud-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 26px; max-width: 62ch; }
+
+  .url-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .url-row input[type="url"] {
+    flex: 1 1 320px;
+    min-width: 0;
+    padding: 15px 18px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.25s var(--ease);
+  }
+  .url-row input[type="url"]::placeholder { color: var(--muted); }
+  .url-row input[type="url"]:focus { border-color: var(--accent); }
+
+  .q { padding: 24px 0; border-top: 1px solid var(--line); }
+  .q-num {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .q-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.1vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 9px 0 10px;
+  }
+  .q-hint { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 16px; max-width: 60ch; }
+
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); }
+  .seg label { position: relative; cursor: pointer; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 26px;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  .seg label:hover span { color: var(--ink); }
+  .seg input:checked + span { background: var(--accent); color: var(--accent-ink); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .aud-actions { margin-top: 30px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .aud-note { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- Result ---------- */
+  .result { display: none; margin-top: 34px; border-top: 1px solid var(--line-strong); padding-top: 34px; }
+  .result.on { display: block; }
+
+  .score-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .score-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(3.6rem, 11vw, 5.6rem);
+    line-height: 0.9;
+    font-weight: 500;
+  }
+  .score-num small {
+    display: block;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .grade {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 9px 16px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+  .score-verdict { flex: 1 1 300px; color: var(--muted); line-height: 1.7; font-size: 0.97rem; }
+
+  .fix-list { list-style: none; margin: 30px 0 0; padding: 0; }
+  .fix-list li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .fix-list .w {
+    flex: none;
+    width: 9.5em;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .fix-list .t { color: var(--ink); font-size: 0.97rem; line-height: 1.6; }
+  .fix-list .t b {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .first-fix {
+    margin-top: 28px;
+    padding: clamp(20px, 3vw, 26px);
+    background: var(--paper-3);
+    border-left: 3px solid var(--accent);
+  }
+  .first-fix .lbl {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 9px;
+  }
+  .first-fix p { color: var(--ink); line-height: 1.7; font-size: 1rem; }
+
+  /* The recommendation. This is where the score turns into a decision — and
+     where a passing site is told, plainly, that it does not need a rebuild. */
+  .next-step {
+    margin-top: 26px;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--line-strong);
+    background: var(--paper-2);
+  }
+  .next-step .lbl {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 9px;
+  }
+  .next-step h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .next-step .text { color: var(--muted); line-height: 1.7; max-width: 62ch; }
+  .next-step .aud-actions { margin-top: 22px; }
+  .next-step .aud-actions:empty { display: none; }
+
+  .psi { margin-top: 22px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- CTA ---------- */
+  .cta-band { background: var(--paper-2); }
+  .cta-band .cta-in { max-width: 760px; }
+  .cta-band h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .cta-band p { color: var(--muted); line-height: 1.7; margin-bottom: 26px; }
+  .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* Narrow screens: the answer pills shrink-wrap to their nowrap labels and
+     push the document past the viewport. Let them fill and let the labels wrap. */
+  @media (max-width: 420px) {
+    .seg { display: flex; flex-wrap: wrap; width: 100%; }
+    .seg label { flex: 1 1 0; min-width: 0; }
+    .seg span { padding: 14px 6px; font-size: 11px; white-space: normal; }
+    .fix-list li { flex-direction: column; gap: 6px; }
+    .fix-list .w { width: auto; }
+  }
+
+  .result:focus { outline: none; }
+  .lead-form {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .lead-form h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .lead-form__sub {
+    max-width: 64ch;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+  .lead-form__fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 14px;
+    margin-top: 16px;
+  }
+  .lead-form__fields label {
+    display: grid;
+    gap: 6px;
+    color: var(--ink-soft);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .lead-form__fields input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .lead-form__fields input:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .lead-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 16px;
+  }
+  .lead-form__status {
+    min-height: 1.4em;
+    margin-top: 10px;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .lead-form__status:empty { display: none; }
+  @media (max-width: 640px) {
+    .lead-form__fields { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="../index.html" aria-label="RV2 — back to the portfolio">
+      <span class="brand-mark">RV<span>2</span></span>
+      <span class="brand-sub">Web design, SEO<br>&amp; AEO · Mumbai</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#standard">Standard</a>
+      <a href="../index.html#themes">Themes</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#pricing">Pricing</a>
+      <a href="../website-audit/index.html">Health check</a>
+      <a href="../index.html#studio">Studio</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-right">
+      <span class="availability"><i aria-hidden="true"></i> Open for work</span>
+      <a class="btn btn-solid btn-header" href="../index.html#contact">Start a project</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <div class="menu-in">
+    <p class="menu-label">Menu</p>
+    <nav aria-label="Mobile">
+      <a href="../index.html#work"><span>02</span>Work</a>
+      <a href="../index.html#standard"><span>03</span>Standard</a>
+      <a href="../index.html#themes"><span>04</span>Themes</a>
+      <a href="../index.html#process"><span>05</span>Process</a>
+      <a href="../index.html#pricing"><span>06</span>Pricing</a>
+      <a href="../website-audit/index.html"><span>★</span>Health check</a>
+      <a href="../index.html#studio"><span>07</span>Studio</a>
+      <a href="../index.html#contact"><span>08</span>Contact</a>
+    </nav>
+    <div class="menu-foot">
+      <div>
+        <p>Email</p>
+        <a href="mailto:rv2xx699@gmail.com">rv2xx699@gmail.com</a>
+        <a href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%27d%20like%20to%20talk%20about%20a%20website." target="_blank" rel="noopener">+91 99872 79570</a>
+      </div>
+      <div>
+        <p>Elsewhere</p>
+        <a href="https://www.instagram.com/rv2designs/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://github.com/rv2hex" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="menu-clock">Mumbai · <span class="js-clock">--:--</span> IST</p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="aud-hero" id="top">
+    <div class="wrap">
+      <p class="kicker"><i class="dot" aria-hidden="true"></i>Website health check · no signup · nothing uploaded</p>
+      <h1>How healthy is your <em>website</em>?</h1>
+      <p class="aud-lead">
+        Six questions that separate a site that earns enquiries from one that quietly loses them.
+        You get a score out of 100, every issue worth fixing, and the single change to make first —
+        then a short form attaches your score and answers so RV2 can reply. These are the basics we check before any SEO or AEO work.
+      </p>
+    </div>
+  </section>
+
+  <section class="aud-wrap">
+    <div class="wrap">
+      <div class="aud-panel">
+        <h2>Start with your site</h2>
+        <p class="aud-sub">The score is worked out in your browser and disappears when you close the tab. Nothing is sent anywhere.</p>
+
+        <form id="audit-form" novalidate>
+
+          <div class="url-row">
+            <input type="url" id="site-url" placeholder="https://yourbusiness.com" inputmode="url" autocomplete="url" aria-label="Your website address">
+          </div>
+
+          <div class="q" data-q="https" data-weight="20">
+            <span class="q-num">Check 01</span>
+            <p class="q-text" id="q-https">Does your site use HTTPS rather than HTTP?</p>
+            <p class="q-hint" id="q-https-hint">The padlock in the address bar. Without it, browsers warn visitors away before your page even loads.</p>
+            <div class="seg" role="radiogroup" aria-labelledby="q-https" aria-describedby="q-https-hint">
+              <label><input type="radio" name="https" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="https" value="no"><span>No</span></label>
+              <label><input type="radio" name="https" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-q="phone" data-weight="20">
+            <span class="q-num">Check 02</span>
+            <p class="q-text" id="q-phone">Does it work properly on a phone — no pinch-zoom, nothing cut off?</p>
+            <p class="q-hint" id="q-phone-hint">Open it on an actual mobile, not a resized desktop window.</p>
+            <div class="seg" role="radiogroup" aria-labelledby="q-phone" aria-describedby="q-phone-hint">
+              <label><input type="radio" name="phone" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="phone" value="no"><span>No</span></label>
+              <label><input type="radio" name="phone" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-q="cta" data-weight="20">
+            <span class="q-num">Check 03</span>
+            <p class="q-text" id="q-cta">Is there a clear next step above the fold — call, WhatsApp, or book?</p>
+            <p class="q-hint" id="q-cta-hint">A visitor should know what to do within three seconds of landing.</p>
+            <div class="seg" role="radiogroup" aria-labelledby="q-cta" aria-describedby="q-cta-hint">
+              <label><input type="radio" name="cta" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="cta" value="no"><span>No</span></label>
+              <label><input type="radio" name="cta" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-q="prices" data-weight="15">
+            <span class="q-num">Check 04</span>
+            <p class="q-text" id="q-prices">Can a visitor see your prices without emailing you first?</p>
+            <p class="q-hint" id="q-prices-hint">“Contact for pricing” loses the people who are ready to buy today.</p>
+            <div class="seg" role="radiogroup" aria-labelledby="q-prices" aria-describedby="q-prices-hint">
+              <label><input type="radio" name="prices" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="prices" value="no"><span>No</span></label>
+              <label><input type="radio" name="prices" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-q="proof" data-weight="15">
+            <span class="q-num">Check 05</span>
+            <p class="q-text" id="q-proof">Do you show reviews or testimonials from real people?</p>
+            <p class="q-hint" id="q-proof-hint">Names, faces or Google ratings — proof that others already chose you.</p>
+            <div class="seg" role="radiogroup" aria-labelledby="q-proof" aria-describedby="q-proof-hint">
+              <label><input type="radio" name="proof" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="proof" value="no"><span>No</span></label>
+              <label><input type="radio" name="proof" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-q="find" data-weight="10">
+            <span class="q-num">Check 06</span>
+            <p class="q-text" id="q-find">If someone searches what you do plus your city, do you appear?</p>
+            <p class="q-hint" id="q-find-hint">Try it on your phone in a private window: “tiffin service near me”, “salon in Malad”, and so on.</p>
+            <div class="seg" role="radiogroup" aria-labelledby="q-find" aria-describedby="q-find-hint">
+              <label><input type="radio" name="find" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="find" value="no"><span>No</span></label>
+              <label><input type="radio" name="find" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+
+          <div class="aud-actions">
+            <button type="submit" class="btn btn-solid">Get my score <span class="ar" aria-hidden="true">↗</span></button>
+            <span class="aud-note" id="aud-status">Six questions · about 30 seconds</span>
+          </div>
+        </form>
+
+        <div class="result" id="result" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
+          <div class="score-row">
+            <div class="score-num" id="score-num">—<small>Out of 100</small></div>
+            <div class="grade" id="score-grade">—</div>
+            <p class="score-verdict" id="score-verdict"></p>
+          </div>
+
+          <ul class="fix-list" id="fix-list"></ul>
+
+          <div class="first-fix" id="first-fix">
+            <div class="lbl">The one fix worth doing first</div>
+            <p id="first-fix-text"></p>
+          </div>
+
+          <div class="next-step" id="next-step">
+            <div class="lbl" id="next-step-label">The honest next step</div>
+            <h3 id="next-step-title"></h3>
+            <p class="text" id="next-step-text"></p>
+            <div class="aud-actions" id="next-step-actions"></div>
+          </div>
+
+          <p class="psi" id="psi-line"></p>
+
+          <form class="lead-form" id="lead-form" method="post" action="mailto:rv2xx699@gmail.com" enctype="text/plain" novalidate>
+            <h3>Send me this score and the fixes</h3>
+            <p class="lead-form__sub" id="lead-note">Your score, site and answers are attached automatically. Nothing is stored on this page; sending opens your WhatsApp app with the message filled in.</p>
+            <div class="lead-form__fields">
+              <label for="lead-name">Your name
+                <input id="lead-name" name="name" type="text" autocomplete="name" required>
+              </label>
+              <label for="lead-business">Business
+                <input id="lead-business" name="business" type="text" autocomplete="organization" required>
+              </label>
+              <label for="lead-contact">Email or WhatsApp
+                <input id="lead-contact" name="contact" type="text" autocomplete="email" required>
+              </label>
+            </div>
+            <div class="lead-form__actions">
+              <button class="btn btn-solid" type="submit">Send my score and answers <span class="ar" aria-hidden="true">↗</span></button>
+              <a class="tlink" id="lead-email" href="mailto:rv2xx699@gmail.com?subject=Website%20health%20check">Email instead <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="lead-form__status" id="lead-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="aud-actions">
+            <a class="btn btn-line" href="../index.html#contact">Have me fix it</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap">
+      <div class="cta-in">
+        <p class="kicker"><i class="dot" aria-hidden="true"></i>Fixed quote before work starts</p>
+        <h2>Want the fixes done for you?</h2>
+        <p>Custom-coded, no templates. From ₹25,000, delivered in 5–10 days, 50% upfront and 50% when it is live. Already have a site? Start with an SEO &amp; AEO tune-up from ₹20,000.</p>
+        <div class="cta-actions">
+          <a class="btn btn-solid" href="https://wa.me/919987279570?text=Hi%20Rishi%2C%20I%20just%20ran%20the%20website%20health%20check%20and%20would%20like%20help%20fixing%20it." target="_blank" rel="noopener">WhatsApp for a quote <span class="ar" aria-hidden="true">↗</span></a>
+          <a class="btn btn-line" href="../index.html#pricing">See pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-mark" href="../index.html">RV<span>2</span></a>
+        <p>RV2 Designs · Web design, SEO &amp; AEO.<br>Mumbai, India.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../index.html#work">Work</a>
+        <a href="../case-study/thryd/index.html">THRYD. case study</a>
+        <a href="../website-audit/index.html">Health check</a>
+        <a href="../index.html#standard">Standard</a>
+        <a href="../index.html#themes">Themes</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#studio">Studio</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/rv2designs/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://github.com/rv2hex" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="mailto:rv2xx699@gmail.com">Email ↗</a>
+        <a href="https://wa.me/919987279570" target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RV2 Designs · Rishi Vijay Vishwakarma &amp; Rinu Vishwakarma</span>
+      <span>No templates. No page builders. Custom-coded in Mumbai.</span>
+      <span>Set in Space Grotesk, Fraunces &amp; Karla · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/audit.js"></script>
+</body>
+</html>

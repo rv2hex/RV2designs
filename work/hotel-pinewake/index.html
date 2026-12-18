@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Pinewake — a fictional hotel concept on Mljet, Croatia</title>
+  <meta name="description" content="Hotel Pinewake is a fictional hotel concept on Mljet, Croatia: sea-view rooms, three places to eat by the water, and the pine forest of Mljet National Park. Placeholder photography; no live bookings.">
+  <meta name="theme-color" content="#f6f3e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131710" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hotel Pinewake — a fictional hotel concept on Mljet">
+  <meta property="og:description" content="A fictional Adriatic hotel concept: sea-view rooms, three places to eat by the water, and Mljet National Park at the door. Placeholder photography.">
+  <meta property="og:image" content="assets/img/hero-coast-960.webp">
+  <script>
+    (function () {
+      // Preload display/body fonts over HTTP(S); skip on file:// where CORS blocks font preloads.
+      if (!/^https?:$/.test(location.protocol)) return;
+      ["../../assets/fonts/fraunces-400.woff2", "../../assets/fonts/karla-400-700.woff2"].forEach(function (href) {
+        var preloadFont = document.createElement("link");
+        preloadFont.rel = "preload";
+        preloadFont.href = href;
+        preloadFont.as = "font";
+        preloadFont.type = "font/woff2";
+        preloadFont.crossOrigin = "anonymous";
+        document.head.appendChild(preloadFont);
+      });
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+<path id="wave-shape" d="M-174.61 -157V-116.765C-174.61 15.4344 -112.186 139 -3.49988 139C111 139 138.787 62.2189 249.697 62.2189C360.606 62.2189 356 156.175 533.698 156.175C683 156.175 698.557 75.6322 817.699 62.2189C930.436 49.5265 988.565 138.856 1101.7 138.856C1214.83 138.856 1274.79 62.2189 1385.7 62.2189C1496.61 62.2189 1556.57 138.856 1669.7 138.856C1782.84 138.856 1842.79 62.2189 1953.7 62.2189C2064.61 62.2189 2124.57 138.856 2237.7 138.856C2350.84 138.856 2408.57 62.2188 2521.7 62.2189C2634.84 62.2189 2694.8 138.856 2805.71 138.856C2916.61 138.856 2976.57 62.2189 3089.71 62.2189C3202.84 62.2188 3260.57 138.856 3373.71 138.856C3486.84 138.856 3546.8 62.2189 3657.71 62.2189C3768.62 62.2189 3867.02 222.761 3941.71 108.856C3998.61 22.0779 3941.71 -157 3941.71 -157H-174.61Z"/>
+      <g id="icon-arrow" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h15"/>
+        <path d="m13 5 7 7-7 7"/>
+      </g>
+      <g id="icon-arrow-left" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12H5"/>
+        <path d="m11 19-7-7 7-7"/>
+      </g>
+      <g id="icon-close" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </g>
+      <g id="icon-menu" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M4 9h16M4 15h16"/>
+      </g>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Pinewake — home"><span class="brand__word">Pinewake</span><span class="brand__tag">Pomena Bay &middot; Mljet</span></a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="#hotel">The hotel</a>
+      <a class="nav-link" href="#rooms">Rooms</a>
+      <a class="nav-link" href="#gallery">Gallery</a>
+      <a class="nav-link" href="#dining">Dining</a>
+      <a class="nav-link" href="#island">Mljet</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--solid btn--header" href="#reserve">Reserve</a>
+      <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" data-menu-open>
+        <span>Menu</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="menu__top">
+      <a class="brand menu__brand" href="#top" aria-label="Pinewake — home"><span class="brand__word">Pinewake</span><span class="brand__tag">Pomena Bay &middot; Mljet</span></a>
+      <button class="menu__close" type="button" aria-label="Close menu" data-menu-close autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+
+    <h2 class="visually-hidden" id="menu-title">Menu</h2>
+
+    <nav class="menu__nav" aria-label="Site">
+      <a href="#hotel"><span>01</span>The hotel</a>
+      <a href="#rooms"><span>02</span>Rooms &amp; suites</a>
+      <a href="#gallery"><span>03</span>Gallery</a>
+      <a href="#dining"><span>04</span>Dining</a>
+      <a href="#wellness"><span>05</span>Wellness</a>
+      <a href="#island"><span>06</span>The island</a>
+      <a href="#reserve"><span>07</span>Reserve</a>
+    </nav>
+
+    <div class="menu__foot">
+      <p class="menu__address">Pomena Bay<br>Mljet, Croatia</p>
+      <div class="menu__contact">
+        <a href="mailto:stay@pinewake.example">stay@pinewake.example</a>
+        <span class="menu__note">Concept only — no live inbox or phone</span>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main">
+
+    <section class="hero dark-section" id="top" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img
+          src="assets/img/hero-coast-1920.webp"
+          srcset="assets/img/hero-coast-960.webp 960w, assets/img/hero-coast-1920.webp 1920w"
+          sizes="100vw"
+          width="1920" height="1280"
+          alt="Waves rolling onto a quiet shore at sunset under a peach and grey sky." decoding="async"
+          fetchpriority="high">
+      </div>
+
+      <div class="hero__inner container">
+        <p class="eyebrow eyebrow--light hero__eyebrow">A fictional hotel concept &middot; Mljet, Croatia</p>
+        <h1 class="hero__title display" id="hero-title">A hotel in the pines, at the edge of the <em>Adriatic</em>.</h1>
+
+        <div class="hero__bottom">
+          <p class="hero__lede">Sea-view rooms above a quiet harbour, three places to eat by the water, and Mljet National Park at the door.</p>
+          <div class="hero__actions">
+            <a class="btn btn--cream" href="#reserve">Reserve a room</a>
+            <a class="link-arrow link-arrow--light" href="#rooms">Explore the rooms
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="hero__facts">
+          <span>Inside the national park</span>
+          <span>Sea-view balconies</span>
+          <span>2 hours from Dubrovnik</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--paper intro" id="hotel" aria-labelledby="hotel-title">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__num">01</span><span class="eyebrow__rule" aria-hidden="true"></span><span>The hotel</span></p>
+
+        <div class="intro__grid">
+          <h2 class="intro__title display" id="hotel-title">Pine forest on three sides. The <em>Adriatic</em> on the fourth.</h2>
+
+          <div class="intro__copy">
+            <p class="lede">Hotel Pinewake sits inside Mljet National Park, a few steps from the harbour at Pomena. The island is Croatia’s greenest: aleppo pine, holm oak, two saltwater lakes and a shoreline that stays quiet even in August.</p>
+            <p>Rooms are white-walled and simple, with dark wood furniture and balconies that face the water or the trees. Come for the swimming and the long breakfasts. Stay for the evenings, when the boats return and the bay goes still.</p>
+
+            <div class="intro__note">
+              <p class="label">Getting here</p>
+              <p>Take the passenger or car ferry from Dubrovnik. The crossing takes about two hours, then the island road brings you west to Pomena.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="intro__figure reveal">
+          <img
+            src="assets/img/deluxe-balcony-1-1200.webp"
+            srcset="assets/img/deluxe-balcony-1-640.webp 640w, assets/img/deluxe-balcony-1-1200.webp 1200w"
+            sizes="100vw"
+            width="1200" height="800"
+            alt="An open-air restaurant terrace under canvas awnings, set above a calm bay at sunset."
+            loading="lazy" decoding="async">
+          <figcaption>
+            <span>The terrace above the bay</span>
+            <span>Pomena Bay, Mljet</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band dark-section" aria-labelledby="band-title">
+      <div class="wave wave--paper" aria-hidden="true">
+        <svg viewBox="0 0 3876 160" preserveAspectRatio="none" focusable="false"><use href="#wave-shape"/></svg>
+      </div>
+      <div class="container band__inner">
+        <h2 class="band__title display" id="band-title">White walls, dark wood, and the sea at the end of the bed.</h2>
+        <ul class="band__facts">
+          <li>
+            <span class="band__num">01</span>
+            <p>Five room types. Every room is air-conditioned and has an ensuite shower.</p>
+          </li>
+          <li>
+            <span class="band__num">02</span>
+            <p>Breakfast on the terrace, pizza by the marina, cocktails on the beach.</p>
+          </li>
+          <li>
+            <span class="band__num">03</span>
+            <p>Wellness treatments, a sauna, a fitness room and a seawater pool.</p>
+          </li>
+          <li>
+            <span class="band__num">04</span>
+            <p>Inside Mljet National Park. Two hours by ferry from Dubrovnik.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--paper rooms" id="rooms" aria-labelledby="rooms-title">
+      <div class="wave wave--olive" aria-hidden="true">
+        <svg viewBox="0 0 3876 160" preserveAspectRatio="none" focusable="false"><use href="#wave-shape"/></svg>
+      </div>
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__num">02</span><span class="eyebrow__rule" aria-hidden="true"></span><span>Rooms &amp; suites</span></p>
+
+        <div class="rooms__head">
+          <h2 class="display" id="rooms-title">A room with a <em>horizon</em>.</h2>
+          <p class="lede">Sweeping views of the Adriatic, many with a private balcony. All rooms have air conditioning and an elegant ensuite bathroom with a shower.</p>
+        </div>
+
+        <div class="rooms__layout">
+          <div class="rooms__list">
+            <a class="room-card" href="#reserve" data-room="classic" data-room-label="Classic room">
+              <span class="room-card__text">
+                <span class="room-card__index">01</span>
+                <span class="room-card__name">Classic room</span>
+                <span class="room-card__desc">Garden view, white walls and dark wood. Some have a private balcony.</span>
+                <span class="room-card__meta">Sleeps 2</span>
+              </span>
+              <svg class="icon room-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+              <img class="room-card__thumb" src="assets/img/classic-room-640.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+            </a>
+
+            <a class="room-card" href="#reserve" data-room="superior" data-room-label="Superior room">
+              <span class="room-card__text">
+                <span class="room-card__index">02</span>
+                <span class="room-card__name">Superior room</span>
+                <span class="room-card__desc">Windows full of blue water. The sea is the centrepiece.</span>
+                <span class="room-card__meta">Sleeps 2</span>
+              </span>
+              <svg class="icon room-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+              <img class="room-card__thumb" src="assets/img/superior-room-640.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+            </a>
+
+            <a class="room-card" href="#reserve" data-room="deluxe" data-room-label="Deluxe room">
+              <span class="room-card__text">
+                <span class="room-card__index">03</span>
+                <span class="room-card__name">Deluxe room</span>
+                <span class="room-card__desc">A whitewashed balcony, a table for two, and the Adriatic beyond the pines.</span>
+                <span class="room-card__meta">Sleeps 2</span>
+              </span>
+              <svg class="icon room-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+              <img class="room-card__thumb" src="assets/img/deluxe-room-640.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+            </a>
+
+            <a class="room-card" href="#reserve" data-room="family" data-room-label="Family room">
+              <span class="room-card__text">
+                <span class="room-card__index">04</span>
+                <span class="room-card__name">Family room</span>
+                <span class="room-card__desc">A balcony over the park or the sea, with space for four.</span>
+                <span class="room-card__meta">Sleeps 4</span>
+              </span>
+              <svg class="icon room-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+              <img class="room-card__thumb" src="assets/img/family-room-640.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+            </a>
+
+            <a class="room-card" href="#reserve" data-room="executive" data-room-label="Executive suite">
+              <span class="room-card__text">
+                <span class="room-card__index">05</span>
+                <span class="room-card__name">Executive suite</span>
+                <span class="room-card__desc">Two ensuite bedrooms and a private balcony above the bay.</span>
+                <span class="room-card__meta">Sleeps 4</span>
+              </span>
+              <svg class="icon room-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+              <img class="room-card__thumb" src="assets/img/executive-suite-640.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+            </a>
+          </div>
+
+          <div class="rooms__preview" aria-hidden="true">
+            <div class="rooms__viewer">
+              <figure class="rooms__shot is-active" data-preview="classic">
+                <img src="assets/img/classic-room-1200.webp" srcset="assets/img/classic-room-640.webp 640w, assets/img/classic-room-1200.webp 1200w" sizes="(min-width: 960px) 46vw, 1px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              </figure>
+              <figure class="rooms__shot" data-preview="superior">
+                <img src="assets/img/superior-room-1200.webp" srcset="assets/img/superior-room-640.webp 640w, assets/img/superior-room-1200.webp 1200w" sizes="(min-width: 960px) 46vw, 1px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              </figure>
+              <figure class="rooms__shot" data-preview="deluxe">
+                <img src="assets/img/deluxe-room-1200.webp" srcset="assets/img/deluxe-room-640.webp 640w, assets/img/deluxe-room-1200.webp 1200w" sizes="(min-width: 960px) 46vw, 1px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              </figure>
+              <figure class="rooms__shot" data-preview="family">
+                <img src="assets/img/family-room-1200.webp" srcset="assets/img/family-room-640.webp 640w, assets/img/family-room-1200.webp 1200w" sizes="(min-width: 960px) 46vw, 1px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              </figure>
+              <figure class="rooms__shot" data-preview="executive">
+                <img src="assets/img/executive-suite-1200.webp" srcset="assets/img/executive-suite-640.webp 640w, assets/img/executive-suite-1200.webp 1200w" sizes="(min-width: 960px) 46vw, 1px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              </figure>
+            </div>
+            <div class="rooms__caption">
+              <span class="rooms__caption-name" data-room-label>Classic room</span>
+              <span class="rooms__caption-detail" data-room-detail>Garden view</span>
+            </div>
+            <p class="rooms__hint">Select a room to start a request
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+            </p>
+          </div>
+        </div>
+
+        <p class="rooms__amenities">In every room: air conditioning &middot; ensuite shower &middot; direct telephone &middot; free Wi-Fi in the lobby &middot; safety deposit box at reception.</p>
+      </div>
+    </section>
+
+    <section class="gallery dark-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="gallery__head">
+          <div>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">03</span><span class="eyebrow__rule" aria-hidden="true"></span><span>The house</span></p>
+            <h2 class="display" id="gallery-title">The house, in <em>frames</em>.</h2>
+          </div>
+          <div class="gallery__controls">
+            <p class="gallery__count" aria-hidden="true"><span data-gallery-current>01</span> / <span data-gallery-total>05</span></p>
+            <div class="gallery__buttons" hidden>
+              <button class="circle-btn" type="button" aria-label="Previous photograph" data-gallery-prev>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"/></svg>
+              </button>
+              <button class="circle-btn" type="button" aria-label="Next photograph" data-gallery-next>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery__track" tabindex="0" aria-label="Concept photographs. Scroll horizontally." data-gallery-track>
+        <figure class="gallery__slide">
+          <img src="assets/img/deluxe-balcony-2-1200.webp" srcset="assets/img/deluxe-balcony-2-640.webp 640w, assets/img/deluxe-balcony-2-1200.webp 1200w" sizes="(min-width: 1200px) 640px, (min-width: 768px) 58vw, 78vw" width="1200" height="800" alt="A timber-clad pool terrace with pale loungers and a thatched roof above." loading="lazy" decoding="async">
+          <figcaption><span>01</span>Pool terrace</figcaption>
+        </figure>
+        <figure class="gallery__slide">
+          <img src="assets/img/pine-suite-1200.webp" srcset="assets/img/pine-suite-640.webp 640w, assets/img/pine-suite-1200.webp 1200w" sizes="(min-width: 1200px) 640px, (min-width: 768px) 58vw, 78vw" width="1200" height="800" alt="A bedroom with a tall louvered wood headboard, a blue accent wall, white bedding and a teal throw." loading="lazy" decoding="async">
+          <figcaption><span>02</span>Pine Suite</figcaption>
+        </figure>
+        <figure class="gallery__slide">
+          <img src="assets/img/superior-room-1200.webp" srcset="assets/img/superior-room-640.webp 640w, assets/img/superior-room-1200.webp 1200w" sizes="(min-width: 1200px) 640px, (min-width: 768px) 58vw, 78vw" width="1200" height="800" alt="A suite with a tufted sofa, red cushions, teal curtains and a king bed beside a lamp." loading="lazy" decoding="async">
+          <figcaption><span>03</span>Superior room</figcaption>
+        </figure>
+        <figure class="gallery__slide">
+          <img src="assets/img/restaurant.webp" sizes="(min-width: 1200px) 640px, (min-width: 768px) 58vw, 78vw" width="600" height="400" alt="A plated dish with herbs and sauce on a restaurant table with wine glasses, bread and candles." loading="lazy" decoding="async">
+          <figcaption><span>04</span>Restaurant Pinewake</figcaption>
+        </figure>
+        <figure class="gallery__slide">
+          <img src="assets/img/cove-bar.webp" sizes="(min-width: 1200px) 640px, (min-width: 768px) 58vw, 78vw" width="600" height="400" alt="A covered waterfront restaurant terrace with white chairs and tables overlooking a calm bay at sunset." loading="lazy" decoding="async">
+          <figcaption><span>05</span>Cove Bar at dusk</figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <div class="gallery__progress" aria-hidden="true"><span data-gallery-progress></span></div>
+      </div>
+    </section>
+
+    <section class="section dining" id="dining" aria-labelledby="dining-title">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__num">04</span><span class="eyebrow__rule" aria-hidden="true"></span><span>Table &amp; bar</span></p>
+
+        <div class="dining__head">
+          <h2 class="display" id="dining-title">Dinner with the <em>sea</em> in view.</h2>
+          <p class="lede">A slow dinner, a quick lunch, a gelato on the pier. All three are a few steps from the water.</p>
+        </div>
+
+        <div class="dining__grid">
+          <article class="venue reveal">
+            <img src="assets/img/restaurant.webp" width="600" height="400" alt="A plated dish with herbs and sauce on a restaurant table with wine glasses, bread and candles." loading="lazy" decoding="async">
+            <p class="venue__meta"><span>Restaurant</span><span>07:00–10:00 &middot; 19:00–21:00</span></p>
+            <h3 class="venue__name">Restaurant Pinewake</h3>
+            <p>The dining room and terrace look out over Pomena Bay. Breakfast is a buffet; dinner is built around regional seafood specialities.</p>
+          </article>
+
+          <article class="venue reveal">
+            <img src="assets/img/pizzeria.webp" width="600" height="400" alt="A spacious contemporary restaurant with terracotta booths, timber tables and copper pendant lamps." loading="lazy" decoding="async">
+            <p class="venue__meta"><span>Pizzeria</span><span>Daily 12:00–20:00</span></p>
+            <h3 class="venue__name">Pizzeria Pinewake</h3>
+            <p>Overlooking Pomena marina. Pizza, lasagne, salads and other Italian classics, with gelato for the walk back.</p>
+          </article>
+
+          <article class="venue reveal">
+            <img src="assets/img/cove-bar.webp" width="600" height="400" alt="A covered waterfront restaurant terrace with white chairs and tables overlooking a calm bay at sunset." loading="lazy" decoding="async">
+            <p class="venue__meta"><span>Beach bar</span><span>May–September &middot; 10:00–23:00</span></p>
+            <h3 class="venue__name">Cove Bar</h3>
+            <p>A shaded stretch of waterfront next to the pier where the yachts dock. Cocktails, wine, ice cream and cold drinks on comfortable rattan sofas.</p>
+          </article>
+        </div>
+
+        <p class="dining__note"><strong>Also open:</strong> Maestral Snack Bar in the lobby serves sandwiches, cakes and ice cream from 07:00 to 22:00.</p>
+      </div>
+    </section>
+
+    <section class="pause dark-section" aria-label="A note on Mljet National Park">
+      <img class="pause__image" src="assets/img/lakes-1600.webp" srcset="assets/img/lakes-900.webp 900w, assets/img/lakes-1600.webp 1600w" sizes="100vw" width="1600" height="1084" alt="A clear turquoise lake beneath forested limestone mountains, with small rowing boats on the water." loading="lazy" decoding="async">
+      <div class="pause__shade" aria-hidden="true"></div>
+      <div class="container pause__content">
+        <blockquote class="pause__quote display">
+          <p>Surrender yourself to the silent solitude of the wild, or set off on an adventure through the lush forest of the <em>National Park</em>.</p>
+          <footer>Illustrative landscape &middot; Mljet National Park concept</footer>
+        </blockquote>
+        <a class="link-arrow link-arrow--light pause__link" href="#island">Wander the island
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="wellness dark-section" id="wellness" aria-labelledby="wellness-title">
+      <div class="container wellness__grid">
+        <figure class="wellness__media reveal">
+          <img class="wellness__portrait" src="assets/img/spa.webp" width="600" height="800" alt="Massage oil being poured from a small glass jug into a therapist's hand." loading="lazy" decoding="async">
+          <img class="wellness__inset" src="assets/img/pool.webp" width="480" height="320" alt="A small rectangular pool and timber sundeck surrounded by cypress and olive trees." loading="lazy" decoding="async">
+          <figcaption>Wellness &middot; by the water</figcaption>
+        </figure>
+
+        <div class="wellness__body">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__num">05</span><span class="eyebrow__rule" aria-hidden="true"></span><span>Wellness</span></p>
+          <h2 class="display" id="wellness-title">Slow afternoons, salt water, <em>nowhere</em> to be.</h2>
+          <p class="lede">Massage and sauna, manicures and pedicures, a small fitness room and a sun terrace above the bay. The children’s pool is filled with seawater. The quiet is included.</p>
+          <p>Treatments blend contemporary techniques with traditional rituals. Ask at reception for this season’s treatment list.</p>
+
+          <ul class="ticks">
+            <li>Massage &amp; sauna</li>
+            <li>Manicures &amp; pedicures</li>
+            <li>Fitness room</li>
+            <li>Children’s seawater pool</li>
+            <li>Sun terrace</li>
+          </ul>
+
+          <a class="link-arrow link-arrow--light" href="mailto:stay@pinewake.example?subject=Wellness%20treatment">Enquire about a treatment
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="island dark-section" id="island" aria-labelledby="island-title">
+      <div class="container">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__num">06</span><span class="eyebrow__rule" aria-hidden="true"></span><span>The island</span></p>
+
+        <div class="island__intro">
+          <h2 class="display" id="island-title">An island that keeps its <em>wild</em> side.</h2>
+          <div class="island__copy">
+            <p class="lede">Two saltwater lakes, Veliko and Malo Jezero, sit inside the national park. Aleppo pine and holm oak cover most of Mljet. On St Mary’s Isle, a 12th-century Benedictine monastery still stands.</p>
+            <p>Time once named Mljet one of the ten most beautiful islands in the world. Jacques Cousteau loved it here. It is still easy to find a quiet cove.</p>
+          </div>
+        </div>
+
+        <ul class="island__stats">
+          <li><strong>2</strong><span>saltwater lakes inside the park</span></li>
+          <li><strong>12th c.</strong><span>Benedictine monastery on St Mary’s Isle</span></li>
+          <li><strong>7 yrs</strong><span>Ulysses stayed, according to legend</span></li>
+        </ul>
+
+        <div class="island__notes">
+          <article class="field-note">
+            <p class="label">Exhibition</p>
+            <h3>A Bead in My Palm</h3>
+            <p>An exhibition of traditional Croatian beaded jewellery, with a jewellery-making workshop on the island. Ask at the front desk for this season’s dates.</p>
+          </article>
+          <article class="field-note">
+            <p class="label">Legend</p>
+            <h3>The Island of Ulysses</h3>
+            <p>Legend has it that Odysseus was shipwrecked on Mljet and kept by the nymph Calypso for seven years. Ulysses’ Cave, near Babino Polje, can be visited by boat.</p>
+          </article>
+        </div>
+
+        <div class="island__outro">
+          <p>Hiking and cycling trails cross the island. In Pomena, the front desk can arrange bicycles, kayaks, scooters and boat trips.</p>
+          <p>Mljet National Park is nearby; the front desk can help with boat trips and park entry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reserve" id="reserve" aria-labelledby="reserve-title">
+      <div class="wave wave--navy" aria-hidden="true">
+        <svg viewBox="0 0 3876 160" preserveAspectRatio="none" focusable="false"><use href="#wave-shape"/></svg>
+      </div>
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__num">07</span><span class="eyebrow__rule" aria-hidden="true"></span><span>Reservations</span></p>
+
+        <div class="reserve__grid">
+          <div class="reserve__intro">
+            <h2 class="display" id="reserve-title">Get back to <em>nature</em>.</h2>
+            <p class="lede">Tell us when you would like to arrive and which room you have in mind. This is a fictional concept: the form previews your request and nothing is sent.</p>
+            <p class="reserve__selection" id="room-selection" aria-live="polite"></p>
+
+            <div class="reserve__contact">
+              <p class="label">Write or call</p>
+              <a href="mailto:stay@pinewake.example">stay@pinewake.example</a>
+              <span class="booking__note">Concept only — no live inbox or phone</span>
+              <address>Pomena Bay<br>Mljet, Croatia</address>
+            </div>
+          </div>
+
+          <form class="booking" id="booking-form" action="#">
+            <h3 class="visually-hidden">Room request</h3>
+            <div class="booking__grid">
+              <div class="field field--full">
+                <label for="name">Full name <span aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field field--full">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="arrival">Arrival <span aria-hidden="true">*</span></label>
+                <input id="arrival" name="arrival" type="date" required>
+              </div>
+              <div class="field">
+                <label for="departure">Departure <span aria-hidden="true">*</span></label>
+                <input id="departure" name="departure" type="date" required aria-describedby="departure-error">
+                <p class="field__error" id="departure-error" hidden>Please choose a departure date after your arrival.</p>
+              </div>
+              <div class="field">
+                <label for="guests">Guests</label>
+                <select id="guests" name="guests">
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="room">Room</label>
+                <select id="room" name="room">
+                  <option value="">Not sure yet</option>
+                  <option value="classic">Classic room</option>
+                  <option value="superior">Superior room</option>
+                  <option value="deluxe">Deluxe room</option>
+                  <option value="family">Family room</option>
+                  <option value="executive">Executive suite</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="message">Anything we should know?</label>
+                <textarea id="message" name="message" rows="3"></textarea>
+              </div>
+            </div>
+
+            <p class="booking__note">Concept demo only. Fields marked <span aria-hidden="true">*</span> are required; no request is sent or stored.</p>
+            <button class="btn btn--solid booking__submit" type="submit">
+              <span>Preview request</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg>
+            </button>
+            <p class="booking__status" id="booking-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer dark-section">
+    <div class="wave wave--paper" aria-hidden="true">
+      <svg viewBox="0 0 3876 160" preserveAspectRatio="none" focusable="false"><use href="#wave-shape"/></svg>
+    </div>
+
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="Pinewake — home"><span class="brand__word">Pinewake</span><span class="brand__tag">Pomena Bay &middot; Mljet</span></a>
+          <p>A fictional hotel concept inside Mljet National Park. No live bookings.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Footer">
+          <h2 class="label">Menu</h2>
+          <ul>
+            <li><a href="#hotel">The hotel</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#dining">Dining</a></li>
+            <li><a href="#wellness">Wellness</a></li>
+            <li><a href="#island">Mljet</a></li>
+            <li><a href="#reserve">Reserve</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="label">Find us</h2>
+          <address>
+            Pomena Bay<br>
+            Mljet, Croatia<br>
+            <a href="mailto:stay@pinewake.example">stay@pinewake.example</a><br>
+            <span>Concept only — not a live inbox</span>
+          </address>
+        </div>
+        <div class="footer__col">
+          <h2 class="label">Concept</h2>
+          <ul>
+            <li>Fictional property</li>
+            <li>No live bookings</li>
+            <li>Placeholder photography</li>
+            <li>No affiliation with any real hotel</li>
+          </ul>
+        </div>
+</div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Hotel Pinewake &middot; a fictional property. No live bookings.</p>
+        <div class="footer__legal">
+          <p>A fictional design concept by RV2 Designs. Placeholder photography from Unsplash contributors (Unsplash License). Not affiliated with Hotel Odisej or any real hotel.</p>
+        </div>
+        <a class="footer__top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
