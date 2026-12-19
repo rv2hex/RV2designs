@@ -147,7 +147,7 @@ robots.txt, sitemap.xml, llms.txt, 404.html   Crawl, sitemap, AI index and not-f
 
 ## Provenance and credits
 
-- **Design and build:** Rishi Vijay Vishwakarma, RV2 Designs, Mumbai — [GitHub](https://github.com/rv2hex).
+- **Design and build:** Rishi Vijay Vishwakarma, RV2 Designs, Mumbai — [GitHub](https://github.com/rv2hex), [LinkedIn](https://www.linkedin.com/in/rv2----/).
 - **Senior developer:** Rinu Vishwakarma, RV2 Designs — [GitHub](https://github.com/RinuVishwakarma), [LinkedIn](https://www.linkedin.com/in/rinu-vishwakarma-57120a19b).
 - **Client work:** P.S. Kadka Interior (`PK_kadka_interiors`) and THRYD. — Third Eye (`THRYD`). THRYD. is a pro bono, full-scope engagement; orders are composed on the site and finished on WhatsApp, with no payment gateway.
 - **Screenshots:** live captures for P.S. Kadka Interior and THRYD.; local concept captures for Hotel Pinewake and Slow Beam Coffee. THRYD. garment cutouts and the label mark were supplied by THRYD.; contact and lookbook crops are labelled in the case study.
