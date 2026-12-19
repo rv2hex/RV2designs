@@ -1,0 +1,36 @@
+# RV2 Designs
+
+> RV2 Designs is a web design, SEO & AEO studio in Mumbai, India — Rishi Vijay Vishwakarma (design, build, search) and Rinu Vishwakarma (senior developer). Custom-coded, animated websites with technical SEO and answer-engine foundations built in. From ₹25,000, delivered in 5–10 days.
+
+## Key pages
+
+- [Home / portfolio](https://rv2hex.github.io/RV2designs/): services, selected work, process (brief → direction → build → launch), pricing (Starter ₹25,000 / Standard ₹55,000 / Premium ₹1,00,000), studio, contact
+- [Website Health Check](https://rv2hex.github.io/RV2designs/website-audit/): six-question scorecard in the browser, instant score out of 100, the one fix worth doing first
+- [THRYD. case study](https://rv2hex.github.io/RV2designs/case-study/thryd/): a WhatsApp-first live storefront for a unisex streetwear label in Bhopal — pro bono client build, still being refined
+
+## Services
+
+- Custom-coded website design and build (no templates, no page builders)
+- Technical SEO: crawlable markup, canonical URLs, structured data, sitemaps, Core Web Vitals
+- AEO: clear answers, consistent entity details, content structured for AI search and answer engines
+- Performance and accessibility: WCAG 2.1 AA checks, reduced motion, keyboard-friendly interaction
+- Local search basics: consistent Mumbai business details
+
+## Facts
+
+- Studio: RV2 Designs — Rishi Vijay Vishwakarma & Rinu Vishwakarma
+- Based in Mumbai (Kandivali West), India — remote and worldwide
+- Pricing: Starter ₹25,000 (3 pages, 5 days) · Standard ₹55,000 (5 pages, 7 days) · Premium ₹1,00,000 (8 pages, 10 days)
+- Also: Agency white-label build ₹25,000 · SEO & AEO tune-up ₹20,000 · add-ons from ₹2,000
+- Contact: WhatsApp +91 99872 79570 · rv2xx699@gmail.com · Instagram @rv2designs · GitHub rv2hex
+- No rankings or AI placements are guaranteed; every build ships with measured search foundations and a 30-day baseline re-check
+
+## Live client builds
+
+- [P.S. Kadka Interior](https://rv2hex.github.io/PK_kadka_interiors/): interior design & build studio, Goregaon (East), Mumbai — bilingual site, planning-range calculator, live, still under construction
+- [THRYD. storefront](https://rv2hex.github.io/THRYD/): unisex streetwear, Bhopal — rack-style storefront, orders on WhatsApp, live, still under construction
+
+## Concepts (self-initiated, fictional, noindex)
+
+- [Hotel Pinewake](https://rv2hex.github.io/RV2designs/work/hotel-pinewake/): slow single-page hotel concept, Mljet, Croatia — no live bookings
+- [Slow Beam Coffee](https://rv2hex.github.io/RV2designs/work/slow-beam-coffee/): Providence roaster scroll-film storefront — demo checkout, charges nothing

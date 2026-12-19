@@ -1,7 +1,50 @@
-# RV2 Designs
-# GitHub Pages project sites do not serve a root robots.txt at the hostname.
-# This file works when the site is served from a custom domain; see README.md.
+# RV2 Designs — https://rv2hex.github.io/RV2designs/
+#
+# NOTE: GitHub Pages project sites (rv2hex.github.io/RV2designs/) cannot serve
+# a root /robots.txt — crawlers read only the host root, which is shared on
+# github.io. This file takes effect as soon as the site moves to a custom
+# domain. See README.md → "Custom domain".
+#
+# Policy:
+#   - Search + AI citability bots: allowed (we want to be found and cited).
+#   - Model-training crawlers: disallowed (no licensing deal in place).
+
 User-agent: *
 Allow: /
+
+# --- AI search / citability bots — ALLOW ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# --- Model-training bots — DISALLOW (opt-out) ---
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
 
 Sitemap: https://rv2hex.github.io/RV2designs/sitemap.xml

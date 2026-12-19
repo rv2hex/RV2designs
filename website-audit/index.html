@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="archive">
+<html lang="en-IN" data-theme="archive">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Website Health Check — Instant Score | RV2</title>
 <meta name="description" content="Website health check: answer six questions and get an instant score, the issues costing you enquiries, and the one fix worth doing first. No signup, no call.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#e6e8de">
 <meta name="author" content="RV2 Designs — Rishi Vijay Vishwakarma &amp; Rinu Vishwakarma">
 <link rel="canonical" href="https://rv2hex.github.io/RV2designs/website-audit/">
 
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Website Health Check — Instant Score | RV2">
 <meta property="og:description" content="Website health check: answer six questions and get an instant score, the issues costing you enquiries, and the one fix worth doing first. No signup, no call.">
 <meta property="og:url" content="https://rv2hex.github.io/RV2designs/website-audit/">
@@ -68,12 +70,93 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Website Health Check",
-  "description": "Answer six questions and get an instant website health score, with the fixes worth doing first.",
-  "url": "https://rv2hex.github.io/RV2designs/website-audit/",
-  "isPartOf": { "@type": "WebSite", "name": "RV2", "url": "https://rv2hex.github.io/RV2designs/" },
-  "about": "Website quality assessment for small businesses, covering the basics behind SEO and AEO"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rv2hex.github.io/RV2designs/#website",
+      "url": "https://rv2hex.github.io/RV2designs/",
+      "name": "RV2 Designs",
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://rv2hex.github.io/RV2designs/#studio",
+      "name": "RV2 Designs",
+      "url": "https://rv2hex.github.io/RV2designs/",
+      "telephone": "+91-99872-79570",
+      "email": "rv2xx699@gmail.com"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rv2hex.github.io/RV2designs/website-audit/#webpage",
+      "url": "https://rv2hex.github.io/RV2designs/website-audit/",
+      "name": "Website Health Check",
+      "description": "Answer six questions and get an instant website health score, with the fixes worth doing first.",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://rv2hex.github.io/RV2designs/#website" },
+      "about": "Website quality assessment for small businesses, covering the basics behind SEO and AEO",
+      "publisher": { "@id": "https://rv2hex.github.io/RV2designs/#studio" },
+      "mainEntity": { "@id": "https://rv2hex.github.io/RV2designs/website-audit/#faq" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://rv2hex.github.io/RV2designs/website-audit/#faq",
+      "url": "https://rv2hex.github.io/RV2designs/website-audit/",
+      "name": "Website Health Check — common questions",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://rv2hex.github.io/RV2designs/website-audit/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the Website Health Check score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six basics that decide whether a visitor acts: HTTPS, mobile usability, a clear next step above the fold, visible prices, real reviews or testimonials, and whether you show up when someone searches what you do plus your city. Each answer carries a weight; the total is a score out of 100, worked out in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same as an SEO audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This is a six-question screen of the basics. A full audit also looks at crawl and index coverage, structured data, Core Web Vitals, content structure and whether the site answers the questions buyers actually type or ask AI assistants — then sets a 30-day baseline on agreed questions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a good score guarantee rankings or AI answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — and no honest studio can guarantee either. The score covers fundamentals that shape whether a site earns an enquiry. Search and AI visibility is measured separately, on agreed search and answer questions, and re-checked after 30 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my website or data stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The score is calculated in your browser and disappears when you close the tab. Sending the result opens WhatsApp or your email app with the details filled in. Nothing is stored or sent to a server from this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after I send my score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get a reply with the fixes in priority order, and an honest answer on whether a new build or a tune-up is the right move. A tune-up for an existing site starts at ₹20,000; a new custom-coded site from ₹25,000, live in 5–10 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with businesses outside Mumbai?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. RV2 Designs is based in Mumbai and works remotely with businesses elsewhere in India and worldwide. Everything runs over WhatsApp and email, and the build is custom-coded rather than template-based."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 
@@ -371,6 +454,56 @@
   @media (max-width: 640px) {
     .lead-form__fields { grid-template-columns: 1fr; }
   }
+
+  /* ---------- FAQ (visible Q&A mirrors the FAQPage JSON-LD above) ---------- */
+  .aud-faq h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-block: 14px 34px;
+  }
+  .aud-faq h2 em { font-style: italic; color: var(--accent); }
+  .faq-list { max-width: 820px; border-top: 1px solid var(--line-strong); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    transition: color 0.2s var(--ease);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    flex: none;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--accent);
+    transition: transform 0.22s var(--ease);
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item summary:hover { color: var(--accent); }
+  .faq-item summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .faq-item p {
+    max-width: 68ch;
+    padding-bottom: 22px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
 </style>
 </head>
 <body>
@@ -580,6 +713,39 @@
             <a class="btn btn-line" href="../index.html#contact">Have me fix it</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section aud-faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="kicker"><i class="dot" aria-hidden="true"></i>Common questions</p>
+      <h2 id="faq-title">What the score covers — <em>and what it doesn’t.</em></h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What does the Website Health Check score?</summary>
+          <p>Six basics that decide whether a visitor acts: HTTPS, mobile usability, a clear next step above the fold, visible prices, real reviews or testimonials, and whether you show up when someone searches what you do plus your city. Each answer carries a weight; the total is a score out of 100, worked out in your browser.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this the same as an SEO audit?</summary>
+          <p>No. This is a six-question screen of the basics. A full audit also looks at crawl and index coverage, structured data, Core Web Vitals, content structure and whether the site answers the questions buyers actually type or ask AI assistants — then sets a 30-day baseline on agreed questions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does a good score guarantee rankings or AI answers?</summary>
+          <p>No — and no honest studio can guarantee either. The score covers fundamentals that shape whether a site earns an enquiry. Search and AI visibility is measured separately, on agreed search and answer questions, and re-checked after 30 days.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my website or data stored?</summary>
+          <p>No. The score is calculated in your browser and disappears when you close the tab. Sending the result opens WhatsApp or your email app with the details filled in. Nothing is stored or sent to a server from this page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens after I send my score?</summary>
+          <p>You get a reply with the fixes in priority order, and an honest answer on whether a new build or a tune-up is the right move. A tune-up for an existing site starts at ₹20,000; a new custom-coded site from ₹25,000, live in 5–10 days.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you work with businesses outside Mumbai?</summary>
+          <p>Yes. RV2 Designs is based in Mumbai and works remotely with businesses elsewhere in India and worldwide. Everything runs over WhatsApp and email, and the build is custom-coded rather than template-based.</p>
+        </details>
       </div>
     </div>
   </section>

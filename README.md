@@ -19,7 +19,7 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 
 ## Deployment
 
-- **Repository:** `https://github.com/rv2hex/RV2designs` (local branch `main`, remote `origin` configured; push/Pages activation happen after QA).
+- **Repository:** `https://github.com/rv2hex/RV2designs` (local branch `main`, remote `origin` configured; live on GitHub Pages — pushing `main` redeploys).
 - **Current base URL:** `https://rv2hex.github.io/RV2designs/`.
 - **One base for everything:** canonical links, Open Graph/Twitter URLs and images, JSON-LD (`@id`, `url`, `image`, `logo`), `robots.txt`, `sitemap.xml`, social previews and the `404.html` links all use that base. Client project links (`PK_kadka_interiors`, `THRYD`) stay separate.
 
@@ -83,11 +83,21 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 
 ### Known owner actions and limits
 
-- **Deploy:** push `main`, enable GitHub Pages, and verify the new URL (not done yet).
+- **Deploy:** `main` is pushed and GitHub Pages is built at `https://rv2hex.github.io/RV2designs/`; every push to `main` redeploys. (Earlier note “not done yet” was from before the Pages build.)
 - **Forms:** no real Formspree/Netlify credentials are included; fallback works from the browser, server-side delivery needs an endpoint.
 - **Client sign-off:** a real THRYD./PK quote or finished-launch claim needs the client's approval; until then both stay “Under construction”. The measured Lighthouse scores are dated snapshots, not guarantees.
 - **Custom domain + Search Console:** needed for a root `robots.txt`, branded canonical URLs and sitemap submission.
 - **THRYD. rename:** completed on GitHub and Pages is built at `https://rv2hex.github.io/THRYD/`; update external links/business profiles that still point at `/THYRD.777/`.
+
+## Pass 2 — AEO and crawl polish (19 Dec 2026)
+
+- Added **`llms.txt`** at the repo root: key pages, services, pricing, studio facts, live client builds and concept pages. Linked from the home `<head>` as `rel="alternate" type="text/plain"`.
+- **`robots.txt`** now states an explicit AI crawler policy: search and citability bots allowed (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`, `Applebot`), model-training crawlers disallowed (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`). The GitHub Pages project-site limitation is unchanged and still documented in the file.
+- `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">` added to the three indexable pages; noindex concepts and `404.html` stay `noindex, follow`.
+- `<html lang="en-IN">` site-wide (matches JSON-LD `inLanguage`), and `og:locale` = `en_IN` on the three indexable pages.
+- Home meta description (plus `og:description` and `twitter:description`) refreshed to 151 characters; THRYD. case study description trimmed from 184 to 133 characters.
+- **Website Health Check:** added a visible six-question FAQ (`details`/`summary`, styled with the page tokens and G2 easing) and a matching `FAQPage` JSON-LD; the page JSON-LD is now a `@graph` of `WebSite`, `ProfessionalService`, `WebPage` and `FAQPage`. Question and answer text is identical between the page and the schema.
+- All JSON-LD blocks were re-parsed as valid JSON after the edits.
 
 ## Mobile Lighthouse QA (19 Dec 2026)
 
@@ -126,7 +136,7 @@ work/hotel-pinewake/                Fictional Hotel Pinewake concept (HTML/CSS/J
 work/slow-beam-coffee/              Slow Beam Coffee concept (film, demo bag)
 assets/img/                         Logos, favicons, touch icons, screenshots, OG card
 assets/fonts/                       Self-hosted WOFF2 subsets, fonts.css, OFL-NOTICE.md
-robots.txt, sitemap.xml, 404.html   Crawl and not-found files
+robots.txt, sitemap.xml, llms.txt, 404.html   Crawl, sitemap, AI index and not-found files
 ```
 
 ## Provenance and credits
