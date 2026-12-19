@@ -64,7 +64,7 @@
   var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
 
   var ticking = false;
-  var lastTime = -1;
+  var targetTime = -1;   // where scroll wants the playhead (seek-retry anchor)
   var lastActive = -1;
   var lastHeaderHidden = null;
 
@@ -98,12 +98,15 @@
       if (headerHidden && nav.classList.contains("open")) setMenu(false);
     }
 
-    // seek only when the target moved enough to matter (avoids seek thrash)
+    // Seek toward the scroll position, retrying until a 'seeked' landing
+    // confirms it. Recording the target before the seek (the old pattern)
+    // froze the tape whenever a fast flick's seek was coalesced or dropped
+    // — the retry on 'seeked' below is what makes scroll-up track again.
     var dur = video.duration;
     if (isFinite(dur) && dur > 0) {
       var t = p * dur;
-      if (Math.abs(t - lastTime) > 0.04) {
-        lastTime = t;
+      targetTime = t;
+      if (!video.seeking && Math.abs(t - video.currentTime) > 0.04) {
         try { video.currentTime = t; } catch (err) { /* metadata not ready yet */ }
       }
     }
@@ -139,7 +142,21 @@
   }
 
   video.addEventListener("loadedmetadata", function () {
-    lastTime = -1; // force a seek with the now-known duration
+    targetTime = -1; // force a seek with the now-known duration
+    requestScrub();
+  });
+
+  // If a seek landed short of the target (dropped/coalesced mid-flick),
+  // seek again. This is the scroll-up fix: reverse flicks no longer freeze.
+  video.addEventListener("seeked", function () {
+    if (targetTime >= 0 && !video.seeking && Math.abs(video.currentTime - targetTime) > 0.08) {
+      try { video.currentTime = targetTime; } catch (err) { /* ignore */ }
+    }
+  });
+
+  // Late buffer arrival (slow phones): re-scrub once frames are playable.
+  video.addEventListener("canplay", function () {
+    targetTime = -1;
     requestScrub();
   });
 
