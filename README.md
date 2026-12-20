@@ -117,6 +117,14 @@ Local static server (`http://127.0.0.1:8765`), Lighthouse 13.9.0 mobile preset w
 
 After metrics: home FCP 1.9 s, LCP 1.9 s, TBT 200 ms, CLS 0, 850 KiB; case study FCP/LCP 1.7 s, TBT 0 ms, CLS 0.013, 507 KiB; health check FCP/LCP 1.7 s, TBT 100 ms on the latest run (0–230 ms range), CLS 0, 184 KiB. Audit-page TBT varies between local runs; no audit code path changed in the last pass. No external requests were recorded on any of the three pages.
 
+## Pass 4 — pricing scope ladder (20 Dec 2026)
+
+- Pricing cards now state the search scope up front: **Starter ₹25,000 — build only, no SEO or AEO**; **Standard ₹50,000** (was ₹55,000) — **SEO only, technical + on-page, no AEO**; **Premium ₹1,00,000** — **SEO + AEO** (answer-ready copy, FAQ blocks, consistent entity details, baseline on agreed buyer questions). The old cards listed “SEO & AEO foundations” on Starter and Standard but left Premium to imply it via “Everything in Standard”.
+- `index.html`: pricing cards, pricing intro, build-standard section, process steps, fine-print “Search & AEO” term, compare row, contact price line and budget options, meta/OG/Twitter descriptions and `makesOffer` JSON-LD (Standard `price` 50000) all aligned to the ladder.
+- `llms.txt`: tiers, per-tier SEO/AEO scope and facts updated; hosting + domain ₹2,000 is labelled infrastructure only (no SEO/AEO).
+- `assets/css/style.css`: `.rate-list li.rate-scope` highlights the scope line on each card.
+- No other price claims changed; website-audit copy (“From ₹25,000”, “tune-up from ₹20,000”) stays accurate.
+
 ## Design direction
 
 - Editorial/print-catalogue structure, not a SaaS landing page.

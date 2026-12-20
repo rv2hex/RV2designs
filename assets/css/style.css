@@ -1822,6 +1822,12 @@ html[data-theme="dusk"] .project[data-project="coffee"] {
   color: var(--accent);
 }
 
+.rate-list li.rate-scope {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .rate-cta {
   display: flex;
   flex-direction: column;
