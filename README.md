@@ -127,6 +127,14 @@ After metrics: home FCP 1.9 s, LCP 1.9 s, TBT 200 ms, CLS 0, 850 KiB; case study
 - `assets/css/style.css`: `.rate-list li.rate-scope` highlights the scope line on each card.
 - No other price claims changed; website-audit copy (“From ₹25,000”, “tune-up from ₹20,000”) stays accurate.
 
+## Pass 5 — pricing FAQ (21 Dec 2026)
+
+- Added an 11-question **Pricing FAQ** inside `#pricing` on the homepage (before the closing pricing CTA), using the same `<details>`/`<summary>` pattern as the Website Health Check FAQ, with a matching `FAQPage` node in the homepage JSON-LD `@graph` (visible answers mirror the schema text).
+- Covers: ecommerce vs product catalogue (THRYD-style catalogue + WhatsApp ordering; full checkout/payment gateway is a separate custom scope), product sizes/colours/prices, WhatsApp ordering, Mumbai targeting by tier, SEO/AEO scope by tier, Google Business Profile (separate scope), exact package inclusions, domain/hosting/maintenance costs, ownership and admin access, portfolio proof (two live client builds under construction + two concepts — no invented third client site), and after-delivery costs.
+- The ₹35,000 figure was a one-off client quote, not a public tier, so it is not published; the FAQ uses the current ₹25,000 / ₹50,000 / ₹1,00,000 ladder.
+- `assets/css/style.css`: `.pricing-faq` block and `.faq-item` styles, collapsing to one column under 760px.
+- `llms.txt`: added the pricing FAQ topics.
+
 ## Design direction
 
 - Editorial/print-catalogue structure, not a SaaS landing page.

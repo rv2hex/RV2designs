@@ -2010,6 +2010,100 @@ html[data-theme="dusk"] .project[data-project="coffee"] {
   color: var(--muted);
 }
 
+.pricing-faq {
+  margin-top: clamp(38px, 5vw, 60px);
+  padding-top: clamp(22px, 3vw, 34px);
+  border-top: 1px solid var(--line);
+}
+
+.pricing-faq-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(18px, 2.6vw, 28px);
+}
+
+.pricing-faq-head h3 {
+  margin-top: 6px;
+  font-size: clamp(1.7rem, 2.9vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.pricing-faq-head > p {
+  max-width: 46ch;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.pricing-faq .faq-list {
+  max-width: 880px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.pricing-faq .faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.pricing-faq .faq-item summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.2s var(--ease);
+}
+
+.pricing-faq .faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.pricing-faq .faq-item summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.22s var(--ease);
+}
+
+.pricing-faq .faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.pricing-faq .faq-item summary:hover {
+  color: var(--accent);
+}
+
+.pricing-faq .faq-item summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.pricing-faq .faq-item p {
+  max-width: 68ch;
+  padding-bottom: 10px;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.pricing-faq .faq-item p:last-child {
+  padding-bottom: 22px;
+}
+
 .pricing-cta {
   display: flex;
   align-items: flex-end;
@@ -3040,6 +3134,11 @@ html.is-snapshot .hero-sheet {
 @media (max-width: 760px) {
   .sec-meta {
     display: none;
+  }
+
+  .pricing-faq-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
 }
 
