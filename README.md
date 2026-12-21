@@ -19,20 +19,22 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 
 ## Deployment
 
-- **Repository:** `https://github.com/rv2hex/RV2designs` (local branch `main`, remote `origin` configured; live on GitHub Pages — pushing `main` redeploys).
-- **Current base URL:** `https://rv2hex.github.io/RV2designs/`.
-- **One base for everything:** canonical links, Open Graph/Twitter URLs and images, JSON-LD (`@id`, `url`, `image`, `logo`), `robots.txt`, `sitemap.xml`, social previews and the `404.html` links all use that base. Client project links (`PK_kadka_interiors`, `THRYD`) stay separate.
+- **Repository:** `https://github.com/rv2hex/RV2designs` (branch `main`).
+- **Canonical host:** `https://rv2designs.rv2hex.workers.dev/` — Cloudflare Workers static assets (`wrangler.jsonc`, `_redirects`, `.assetsignore`). `wrangler deploy` from the repo root publishes it. `robots.txt`, `sitemap.xml`, `llms.txt` and the Google/Bing verification files are served at the root here.
+- **Mirror:** `https://rv2hex.github.io/RV2designs/` — GitHub Pages from the same `main` branch; canonicals point to the Workers host.
+- **One base for everything:** canonical links, Open Graph/Twitter URLs and images, JSON-LD (`@id`, `url`, `image`, `logo`), `robots.txt`, `sitemap.xml`, `llms.txt`, social previews and the `404.html` links all use the Workers base. Client project links (`PK_kadka_interiors`, `THRYD`) stay separate.
+- **Print assets:** the `pamphlet/` folder still links to the GitHub Pages base for QR codes; those URLs keep working.
 
-### Owner deployment steps
+### Redeploy
 
-1. Push `main` to `origin`, then enable **Settings → Pages → Deploy from a branch → `main` / `/ (root)`**.
-2. Confirm the three indexable pages return 200 at `/RV2designs/`, `/RV2designs/case-study/thryd/` and `/RV2designs/website-audit/`; check `/RV2designs/404.html` or an unknown path for the custom 404.
-3. **Custom domain (recommended):** add the domain in Pages and add a `CNAME` file at the repo root. Replace the exact base string everywhere in the project:
+1. Cloudflare: `wrangler deploy` (repo root).
+2. GitHub Pages mirror: push `main` to `origin`.
+3. Confirm the three indexable pages return 200 at `/`, `/case-study/thryd/` and `/website-audit/`; check an unknown path for the custom 404. `/case-study/thryd` should 301 to the trailing-slash URL.
+4. **Custom domain (later, recommended):** add the domain to the Cloudflare Worker (`Workers & Pages → rv2designs → Settings → Domains & Routes`), then replace the exact base string everywhere in the project:
 
-   `https://rv2hex.github.io/RV2designs/` → `https://your-domain.example/` (keep the trailing slash).
+   `https://rv2designs.rv2hex.workers.dev/` → `https://your-domain.example/` (keep the trailing slash).
 
-   That one find-and-replace updates canonical URLs, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt` and the 404 links. Then submit `https://your-domain.example/sitemap.xml` in Google Search Console and request indexing for the three pages. Client names and links are unaffected.
-4. On project pages without a custom domain, submit `https://rv2hex.github.io/RV2designs/sitemap.xml` directly in Search Console and remember that `/robots.txt` resolves to the host root, not this project. A custom domain is the clean fix for `robots.txt`.
+   That one find-and-replace updates canonical URLs, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt` and the 404 links. Then resubmit `https://your-domain.example/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Client names and links are unaffected.
 5. Check `/website-audit/` after deployment with `?site=` traffic or a manual run; the optional PageSpeed key uses the visitor's browser to call Google.
 
 ## What changed in this pass

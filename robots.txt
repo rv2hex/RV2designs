@@ -1,9 +1,9 @@
-# RV2 Designs — https://rv2hex.github.io/RV2designs/
+# RV2 Designs — https://rv2designs.rv2hex.workers.dev/
 #
-# NOTE: GitHub Pages project sites (rv2hex.github.io/RV2designs/) cannot serve
-# a root /robots.txt — crawlers read only the host root, which is shared on
-# github.io. This file takes effect as soon as the site moves to a custom
-# domain. See README.md → "Custom domain".
+# NOTE: Served from the root on Cloudflare Workers (rv2designs.rv2hex.workers.dev).
+# The GitHub Pages copy (rv2hex.github.io/RV2designs/) cannot serve a project-level
+# root /robots.txt — crawlers read only the host root, which is shared on github.io.
+# Canonical host is the Cloudflare Workers URL until a custom domain is bought.
 #
 # Policy:
 #   - Search + AI citability bots: allowed (we want to be found and cited).
@@ -47,4 +47,4 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://rv2hex.github.io/RV2designs/sitemap.xml
+Sitemap: https://rv2designs.rv2hex.workers.dev/sitemap.xml

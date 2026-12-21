@@ -4,9 +4,9 @@
 
 ## Key pages
 
-- [Home / portfolio](https://rv2hex.github.io/RV2designs/): services, selected work, process (brief → direction → build → launch), pricing (Starter ₹25,000 / Standard ₹50,000 / Premium ₹1,00,000), studio, contact
-- [Website Health Check](https://rv2hex.github.io/RV2designs/website-audit/): six-question scorecard in the browser, instant score out of 100, the one fix worth doing first
-- [THRYD. case study](https://rv2hex.github.io/RV2designs/case-study/thryd/): a WhatsApp-first live storefront for a unisex streetwear label in Bhopal — pro bono client build, still being refined
+- [Home / portfolio](https://rv2designs.rv2hex.workers.dev/): services, selected work, process (brief → direction → build → launch), pricing (Starter ₹25,000 / Standard ₹50,000 / Premium ₹1,00,000), studio, contact
+- [Website Health Check](https://rv2designs.rv2hex.workers.dev/website-audit/): six-question scorecard in the browser, instant score out of 100, the one fix worth doing first
+- [THRYD. case study](https://rv2designs.rv2hex.workers.dev/case-study/thryd/): a WhatsApp-first live storefront for a unisex streetwear label in Bhopal — pro bono client build, still being refined
 
 ## Services
 
@@ -33,5 +33,5 @@
 
 ## Concepts (self-initiated, fictional, noindex)
 
-- [Hotel Pinewake](https://rv2hex.github.io/RV2designs/work/hotel-pinewake/): slow single-page hotel concept, Mljet, Croatia — no live bookings
-- [Slow Beam Coffee](https://rv2hex.github.io/RV2designs/work/slow-beam-coffee/): Providence roaster scroll-film storefront — demo checkout, charges nothing
+- [Hotel Pinewake](https://rv2designs.rv2hex.workers.dev/work/hotel-pinewake/): slow single-page hotel concept, Mljet, Croatia — no live bookings
+- [Slow Beam Coffee](https://rv2designs.rv2hex.workers.dev/work/slow-beam-coffee/): Providence roaster scroll-film storefront — demo checkout, charges nothing

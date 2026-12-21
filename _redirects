@@ -1,0 +1,14 @@
+# RV2 Designs — Cloudflare Workers Static Assets redirects
+# Format: [source] [destination] [status]
+# Docs: https://developers.cloudflare.com/workers/static-assets/redirects/
+
+# Google Search Console HTML-file verification: serve exact .html path with 200
+# (default auto-trailing-slash would 307 it to the extensionless path).
+/google8078062ea25343af.html /google8078062ea25343af 200
+
+# Folder routes: permanent 301 to trailing-slash canonical
+/case-study/thryd /case-study/thryd/ 301
+/website-audit /website-audit/ 301
+/work/slow-beam-coffee /work/slow-beam-coffee/ 301
+/work/hotel-pinewake /work/hotel-pinewake/ 301
+/pamphlet /pamphlet/ 301

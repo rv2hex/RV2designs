@@ -1,0 +1,21 @@
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+/_worker.js
+/_routes.json
+/functions
+node_modules
+.git
+.DS_Store
+.npmrc
+
+# non-public dev files (not part of the website)
+pamphlet/tools
+pamphlet/README.md
+README.md
+wrangler.jsonc
+.gitignore
+*.py
