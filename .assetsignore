@@ -13,6 +13,7 @@ node_modules
 .npmrc
 
 # non-public dev files (not part of the website)
+scripts
 pamphlet/tools
 pamphlet/README.md
 README.md

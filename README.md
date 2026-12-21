@@ -27,7 +27,7 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 
 ### Redeploy
 
-1. Cloudflare: `wrangler deploy` (repo root).
+1. Cloudflare + Bing/IndexNow: `./scripts/deploy.sh` — runs `wrangler deploy`, then `python3 scripts/indexnow.py` submits every `<loc>` in `sitemap.xml` to IndexNow (key file `5d6d07b3df903d828fa41d40546e9a11.txt` is served at the root).
 2. GitHub Pages mirror: push `main` to `origin`.
 3. Confirm the three indexable pages return 200 at `/`, `/case-study/thryd/` and `/website-audit/`; check an unknown path for the custom 404. `/case-study/thryd` should 301 to the trailing-slash URL.
 4. **Custom domain (later, recommended):** add the domain to the Cloudflare Worker (`Workers & Pages → rv2designs → Settings → Domains & Routes`), then replace the exact base string everywhere in the project:
