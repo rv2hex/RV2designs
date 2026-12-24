@@ -2,14 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rv2designs.rv2hex.workers.dev/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rv2designs.rv2hex.workers.dev/services/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rv2designs.rv2hex.workers.dev/services/web-design-mumbai/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rv2designs.rv2hex.workers.dev/guides/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rv2designs.rv2hex.workers.dev/guides/website-cost-mumbai/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rv2designs.rv2hex.workers.dev/guides/seo-vs-aeo/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rv2designs.rv2hex.workers.dev/guides/custom-coded-vs-template-website/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://rv2designs.rv2hex.workers.dev/case-study/pk-kadka-interiors/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://rv2designs.rv2hex.workers.dev/case-study/thryd/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://rv2designs.rv2hex.workers.dev/website-audit/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

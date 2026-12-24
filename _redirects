@@ -8,7 +8,14 @@
 
 # Folder routes: permanent 301 to trailing-slash canonical
 /case-study/thryd /case-study/thryd/ 301
+/case-study/pk-kadka-interiors /case-study/pk-kadka-interiors/ 301
 /website-audit /website-audit/ 301
+/services /services/ 301
+/services/web-design-mumbai /services/web-design-mumbai/ 301
+/guides /guides/ 301
+/guides/website-cost-mumbai /guides/website-cost-mumbai/ 301
+/guides/seo-vs-aeo /guides/seo-vs-aeo/ 301
+/guides/custom-coded-vs-template-website /guides/custom-coded-vs-template-website/ 301
 /work/slow-beam-coffee /work/slow-beam-coffee/ 301
 /work/hotel-pinewake /work/hotel-pinewake/ 301
 /pamphlet /pamphlet/ 301

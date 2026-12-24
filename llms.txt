@@ -4,7 +4,14 @@
 
 ## Key pages
 
-- [Home / portfolio](https://rv2designs.rv2hex.workers.dev/): services, selected work, process (brief → direction → build → launch), pricing (Starter ₹25,000 / Standard ₹50,000 / Premium ₹1,00,000), studio, contact
+- [Home / portfolio](https://rv2designs.rv2hex.workers.dev/): services, selected work, process (brief → direction → build → launch), pricing (Starter ₹25,000 / Standard ₹50,000 / Premium ₹1,00,000), 11-question pricing FAQ, studio, contact
+- [Services](https://rv2designs.rv2hex.workers.dev/services/): what RV2 builds, five service tracks, process, stack and starting prices
+- [Web design in Mumbai](https://rv2designs.rv2hex.workers.dev/services/web-design-mumbai/): custom-coded sites for Mumbai, Thane and Navi Mumbai businesses, scope by tier and FAQ
+- [Guides](https://rv2designs.rv2hex.workers.dev/guides/): plain-English buying guides on cost, search and build approach
+- [What a website costs in Mumbai](https://rv2designs.rv2hex.workers.dev/guides/website-cost-mumbai/): 2026 guide to RV2's fixed tiers, add-ons, exclusions and how to compare quotes
+- [SEO vs AEO](https://rv2designs.rv2hex.workers.dev/guides/seo-vs-aeo/): what overlaps, what changes, and what Google actually says about AI search visibility
+- [Custom-coded vs template website](https://rv2designs.rv2hex.workers.dev/guides/custom-coded-vs-template-website/): cost, speed, ownership and search trade-offs with dated Lighthouse snapshots
+- [P.S. Kadka Interior case study](https://rv2designs.rv2hex.workers.dev/case-study/pk-kadka-interiors/): a five-page interiors site with a planning-range calculator and dated mobile Lighthouse snapshots (live, under construction)
 - [Website Health Check](https://rv2designs.rv2hex.workers.dev/website-audit/): six-question scorecard in the browser, instant score out of 100, the one fix worth doing first
 - [THRYD. case study](https://rv2designs.rv2hex.workers.dev/case-study/thryd/): a WhatsApp-first live storefront for a unisex streetwear label in Bhopal — pro bono client build, still being refined
 
@@ -13,24 +20,28 @@
 - Custom-coded website design and build (no templates, no page builders)
 - Starter is build-only — no SEO or AEO scope
 - Technical SEO (Standard and Premium): crawlable markup, canonical URLs, structured data, sitemaps, Core Web Vitals
-- AEO (Premium): clear answers, consistent entity details, content structured for AI search and answer engines
+- AEO (Premium): clear answers, consistent entity details, answer-ready copy, FAQ blocks and a baseline check on agreed buyer questions
+- White-label builds for studios and agencies; SEO & AEO tune-ups for existing sites; configurators and calculators as add-ons
 - Performance and accessibility: WCAG 2.1 AA checks, reduced motion, keyboard-friendly interaction
 - Local search basics: consistent Mumbai business details
 
 ## Facts
 
-- Studio: RV2 Designs — Rishi Vijay Vishwakarma & Rinu Vishwakarma
-- Based in Mumbai (Kandivali West), India — remote and worldwide
-- Pricing: Starter ₹25,000 (3 pages, 5 days; build only — no SEO/AEO) · Standard ₹50,000 (5 pages, 7 days; SEO only) · Premium ₹1,00,000 (8 pages, 10 days; SEO + AEO)
-- Also: Agency white-label build ₹25,000 · SEO & AEO tune-up ₹20,000 · hosting + domain ₹2,000 (infrastructure only, no SEO/AEO) · add-ons from ₹2,500
+- Studio: RV2 Designs — Rishi Vijay Vishwakarma & Rinu Vishwakarma, based in Kandivali West, Mumbai, India; serving Mumbai, Thane, Navi Mumbai and India
+- Pricing: Starter ₹25,000 (3 pages, 5 days; build only — no SEO/AEO) · Standard ₹50,000 (5 pages, 7 days; SEO only, Recommended) · Premium ₹1,00,000 (8 pages, 10 days; SEO + AEO)
+- Also: Agency white-label build ₹25,000 · SEO & AEO tune-up ₹20,000 · hosting + domain ₹2,000 (infrastructure only, no SEO/AEO) · add-ons: banners ₹5,000, animated landing ₹10,000, configurator/calculator ₹12,000, extra revision ₹2,500, monthly care ₹3,500/month, retainer from ₹25,000/month
+- Payment terms: 50% upfront, 50% before source files; express +30%, rush +60% (48-hour turnaround; Starter and landing pages only)
+- Not included: logo, photography, paid ads, ecommerce checkout, payment gateways, guaranteed rankings or AI placements
+- ₹35,000 was a one-off client quote, not a public pricing tier
 - Pricing FAQ (on the home page): ecommerce vs product catalogue, WhatsApp ordering, Mumbai targeting, SEO/AEO scope by tier, Google Business Profile (separate scope), package inclusions, domain/hosting/maintenance, ownership and access, live portfolio examples, after-delivery costs
 - Contact: WhatsApp +91 99872 79570 · rv2xx699@gmail.com · Instagram @rv2designs · GitHub rv2hex
-- No rankings or AI placements are guaranteed. SEO ships with Standard; AEO (answer-ready copy, entity details, baseline on agreed buyer questions, 30-day re-check) ships with Premium.
+- No rankings or AI placements are guaranteed. SEO ships with Standard; AEO ships with Premium.
 
 ## Live client builds
 
-- [P.S. Kadka Interior](https://rv2hex.github.io/PK_kadka_interiors/): interior design & build studio, Goregaon (East), Mumbai — bilingual site, planning-range calculator, live, still under construction
-- [THRYD. storefront](https://rv2hex.github.io/THRYD/): unisex streetwear, Bhopal — rack-style storefront, orders on WhatsApp, live, still under construction
+- [P.S. Kadka Interior](https://rv2hex.github.io/PK_kadka_interiors/): interior design & build studio, Goregaon (East), Mumbai — 5 static pages, 8 selected works, 22-photo archive, 9 service areas, planning-range calculator with 4 ranged and 5 custom-quote categories, English/हिंदी toggle powered by Google Translate (not hand-written Hindi copy); live, still under construction
+- Measured mobile Lighthouse (12.8.2, 23 Dec 2026, three runs, live): Home median 93/100/100/100 (performance range 91–98; LCP 2.1 s, CLS 0, TBT 290 ms, 875 KiB); Projects median 100/100/100/100 (range 94–100; LCP 1.3 s, CLS 0, TBT 80 ms, 761 KiB)
+- [THRYD. storefront](https://rv2hex.github.io/THRYD/): unisex streetwear, Bhopal — rack-style storefront, Drop 01 five pieces, orders on WhatsApp, no payment gateway; live, still under construction; mobile Lighthouse 91/100/100/100 median (19 Dec 2026, up from 67/96/100/100)
 
 ## Concepts (self-initiated, fictional, noindex)
 

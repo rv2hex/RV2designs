@@ -8,14 +8,21 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 
 | Route | Purpose | Indexable |
 | --- | --- | --- |
-| `/` (`index.html`) | Main portfolio: four builds, standard, themes, process, pricing, studio, contact form | Yes |
+| `/` (`index.html`) | Main portfolio: four builds, standard, themes, process, pricing + FAQ, studio, contact form | Yes |
+| `/services/` | Services hub: five service tracks, includes list, process, stack, starting prices | Yes |
+| `/services/web-design-mumbai/` | Web design in Mumbai service page: scope by tier, local process, FAQ, `Service` + `Offer` schema | Yes |
+| `/guides/` | Guides hub | Yes |
+| `/guides/website-cost-mumbai/` | Guide: what a website costs in Mumbai (tiers, add-ons, exclusions, FAQ) | Yes |
+| `/guides/seo-vs-aeo/` | Guide: SEO vs AEO — overlap, differences, what Google says | Yes |
+| `/guides/custom-coded-vs-template-website/` | Guide: custom code vs templates with dated Lighthouse snapshots | Yes |
+| `/case-study/pk-kadka-interiors/` | P.S. Kadka Interior case study — five pages, calculator, Google Translate toggle, measured snapshots | Yes |
 | `/case-study/thryd/` | THRYD. — Third Eye case study | Yes |
 | `/website-audit/` | Website Health Check: six-question scorecard, fixes and lead form | Yes |
 | `/work/hotel-pinewake/` | Fictional Hotel Pinewake concept | No (`noindex, nofollow`) |
 | `/work/slow-beam-coffee/` | Slow Beam Coffee concept | No (`noindex, nofollow`) |
 | `/404.html` | Not-found page; links back to the home page and health check | Not indexable |
 
-`robots.txt` and `sitemap.xml` list the three indexable pages only. `robots.txt` works on a custom domain; GitHub Pages project sites do not serve a project-level `robots.txt` at the host root. The sitemap remains valid at its project URL and can be submitted in Search Console.
+`robots.txt` and `sitemap.xml` list the ten indexable pages only; `noindex` concept pages and `404.html` stay out of both. `robots.txt` works on a custom domain; GitHub Pages project sites do not serve a project-level `robots.txt` at the host root, but the Workers canonical host serves it at the root. The sitemap remains valid at its project URL and can be submitted in Search Console.
 
 ## Deployment
 
@@ -29,7 +36,7 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 
 1. Cloudflare + Bing/IndexNow: `./scripts/deploy.sh` — runs `wrangler deploy`, then `python3 scripts/indexnow.py` submits every `<loc>` in `sitemap.xml` to IndexNow (key file `5d6d07b3df903d828fa41d40546e9a11.txt` is served at the root).
 2. GitHub Pages mirror: push `main` to `origin`.
-3. Confirm the three indexable pages return 200 at `/`, `/case-study/thryd/` and `/website-audit/`; check an unknown path for the custom 404. `/case-study/thryd` should 301 to the trailing-slash URL.
+3. Confirm all ten indexable pages return 200 (`/`, `/services/`, `/services/web-design-mumbai/`, `/guides/`, `/guides/website-cost-mumbai/`, `/guides/seo-vs-aeo/`, `/guides/custom-coded-vs-template-website/`, `/case-study/pk-kadka-interiors/`, `/case-study/thryd/`, `/website-audit/`); check that each folder path without the trailing slash 301s to its trailing-slash canonical, that `/pamphlet/` returns 200, and that an unknown path returns the custom 404.
 4. **Custom domain (later, recommended):** add the domain to the Cloudflare Worker (`Workers & Pages → rv2designs → Settings → Domains & Routes`), then replace the exact base string everywhere in the project:
 
    `https://rv2designs.rv2hex.workers.dev/` → `https://your-domain.example/` (keep the trailing slash).
@@ -54,7 +61,7 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 - The comparison table is framed as “In my experience — not a survey” with a caveat rather than unsourced market ranges.
 - The client work keeps its real status: P.S. Kadka Interior and THRYD. are both live and still labelled “Under construction”. No testimonial or finished-client claim is invented.
 - The GitHub repo was renamed to **`rv2hex/THRYD`** and the lowercase local asset, theme and CSS identifiers use `thryd`. The client checkout remote now points at `https://github.com/rv2hex/THRYD.git`. GitHub redirects the old repository URL, but the old Pages URL (`…github.io/THYRD.777/`) now returns 404; the storefront is live at `https://rv2hex.github.io/THRYD/`. Portfolio links and the case study schema use the new URL. All THRYD.-repo URLs (canonical, OG, JSON-LD, sitemap, robots, admin repo name, docs) were repointed on 19 Dec 2026; any external links still pointing at `/THYRD.777/` need updating.
-- Real measured results replace filler proof for the two live clients (mobile Lighthouse): P.S. Kadka Interior **99 / 100 / 100 / 100** (18 Dec 2026); THRYD. **91 / 100 / 100 / 100** (median of three live runs, 19 Dec 2026; up from 67 / 96 / 100 / 100). The THRYD. case study states the current scores and the remaining LCP/main-thread targets.
+- Real measured results replace filler proof for the two live clients (mobile Lighthouse): P.S. Kadka Interior was first recorded at **99 / 100 / 100 / 100** (18 Dec 2026); fresh 23 Dec 2026 runs in Pass 6 supersede that snapshot with **Home median 93 / 100 / 100 / 100** (range 91–98) and **Projects median 100 / 100 / 100 / 100** (range 94–100), Lighthouse 12.8.2. THRYD. stays at **91 / 100 / 100 / 100** (median of three live runs, 19 Dec 2026; up from 67 / 96 / 100 / 100). The THRYD. case study states the current scores and the remaining LCP/main-thread targets.
 
 ### 3. Assets, video and themes
 
@@ -88,8 +95,10 @@ No framework, no build step, no analytics, no trackers, no cookie banner. Every 
 - **Deploy:** `main` is pushed and GitHub Pages is built at `https://rv2hex.github.io/RV2designs/`; every push to `main` redeploys. (Earlier note “not done yet” was from before the Pages build.)
 - **Forms:** no real Formspree/Netlify credentials are included; fallback works from the browser, server-side delivery needs an endpoint.
 - **Client sign-off:** a real THRYD./PK quote or finished-launch claim needs the client's approval; until then both stay “Under construction”. The measured Lighthouse scores are dated snapshots, not guarantees.
-- **Custom domain + Search Console:** needed for a root `robots.txt`, branded canonical URLs and sitemap submission.
+- **Custom domain + Search Console:** still optional for a branded domain, but search verification is now the priority: verify the Workers host in Google Search Console, Bing Webmaster Tools and Brave, submit `sitemap.xml`, and request indexing for the seven new URLs.
 - **THRYD. rename:** completed on GitHub and Pages is built at `https://rv2hex.github.io/THRYD/`; update external links/business profiles that still point at `/THYRD.777/`.
+- **Pending owner decisions:** scope of the one-off ₹35,000 quote (not a public tier); whether Google Business Profile setup/optimisation is offered and at what price; ownership/source-file policy wording beyond the current 50/50 + source-after-final-payment terms; real form endpoints.
+- **Stale off-site drafts:** `/home/rv2/projects/rv2designs-seo-assets/` and `/home/rv2/projects/rv2-instagram/assets/post-price.html` still carry old pricing/domain copy and are not part of the deployed site; align or retire them before publishing.
 
 ## Pass 2 — AEO and crawl polish (19 Dec 2026)
 
@@ -135,12 +144,32 @@ After metrics: home FCP 1.9 s, LCP 1.9 s, TBT 200 ms, CLS 0, 850 KiB; case study
 - `assets/css/style.css`: `.pricing-faq` block and `.faq-item` styles, collapsing to one column under 760px.
 - `llms.txt`: added the pricing FAQ topics.
 
+## Pass 6 — guides, services, P.S. Kadka case study (23 Dec 2026)
+
+- **Seven new indexable pages, generated from shared chrome and committed as plain static HTML** (no runtime build step): `/guides/`, three guides (`website-cost-mumbai`, `seo-vs-aeo`, `custom-coded-vs-template-website`), `/services/`, `/services/web-design-mumbai/` and `/case-study/pk-kadka-interiors/`. Each has a unique title, description, H1 and canonical on the Workers host; `BreadcrumbList` and `WebSite` links; page-appropriate `CollectionPage`/`Article`/`Service`/`Offer`/`FAQPage` JSON-LD; and direct answers above the fold.
+- **New editorial layer:** `assets/css/editorial.css` sits on top of Archive tokens for hubs, guides and service pages; the PK case study uses `html.kadka` tokens (cream, walnut, Fraunces display, Karla working sans). Footer expanded to 10 links; mobile menu gained an "Explore" column (Services, Guides, P.S. Kadka case study); homepage, health check and THRYD case study footers/menus updated; homepage gained a "Read next" strip and a link from the P.S. Kadka work card to the case study.
+- **PK case study facts (all checked against the live site/repo):** 5 static pages; 8 selected works; 22-photo archive; 9 service areas; four ranged calculator services (kitchen from ₹13,600/running ft, wardrobe from ₹2,250/sq ft, office interiors from ₹1,770/sq ft, complete home from ₹1,165/carpet sq ft) plus five custom-quote categories; 18% GST; optional 7.5% buffer ticked by default; PDF/print and WhatsApp summary; founder Pramod Vishwakarma and 25-year experience including Girnar Chaha; co-founder Vinod Vishwakarma and architect Jayesh Seth. Hindi is an **English/हिंदी toggle powered by Google Translate**, not hand-written Hindi; the homepage claim was corrected to match.
+- **Fresh measured snapshots (live GitHub Pages site, Lighthouse 12.8.2, mobile preset, 3 runs each, 23 Dec 2026):** Home median **93 / 100 / 100 / 100** (performance range 91–98; LCP 2.1 s, CLS 0, TBT 290 ms, 875 KiB); Projects median **100 / 100 / 100 / 100** (range 94–100; LCP 1.3 s, CLS 0, TBT 80 ms, 761 KiB). Homepage PK snapshot line and case-study Outcome updated to these numbers; the old 99/100/100/100 home-card claim was removed.
+- **Web-designer audit fixes applied before launch:**
+  - Added missing `.ed-factrow`, `.ed-split`, `.ed-split-card` and `.ed-split-note` styles; removed dead `.ed` wrapper class; replaced the six-card "includes" grid with a spec list (`.ed-includes`) so the services hub does not repeat an identical card grid.
+  - Added `.ed-cta :focus-visible` override using the on-ink accent (previously the accent outline fell under 3:1 on dark ink); scoped `.ed-card` hover rules to anchors; moved both inline `style=""` attributes to CSS.
+  - Removed faux bold/italic by setting `font-synthesis: none` (Space Grotesk is self-hosted at 400 only); emphasis is accent colour, roman.
+  - Raised microtype to a 12px floor across `editorial.css`, the case-study layer and `style.css` (including `.fine`, labels, table headers, captions, footer/menu text; microtype previously reached 8px on the homepage).
+  - Wrapped all hover rules in `@media (hover: hover) and (pointer: fine)` in both `style.css` and `editorial.css`, after splitting mixed selectors such as `.nav a[aria-current]` so active state still works on touch; only the reduced-motion rule `.cs-next:hover` remains outside the block. Softened the theme-proof hover lift to a border change.
+  - Shortened `.js .reveal` from 0.8 s to 0.4 s and `.cs-next-media img` from 0.6 s to 0.35 s; added `.btn:active { transform: scale(0.97) }` press feedback, disabled under reduced motion; extended reduced motion to the case-study hover zoom.
+  - Enlarged tap targets: breadcrumb links, byline author link, case-study TOC links (44px min-height), caption links, `.tlink` hit area and `.btn-header` (44px min-height); mobile menu/footer links already passed 44px.
+  - Moved `.reading-strip` styles into `style.css` so the homepage can use the strip; added PK case-study swatch classes with no inline styles.
+- **Crawl files:** `sitemap.xml` now lists 10 URLs (lastmod 2026-12-23); `_redirects` adds 301s for the seven new folder paths; `llms.txt` lists the new pages, pricing/Fact corrections and fresh PK snapshot; `robots.txt` unchanged (search/citation bots allowed, training bots disallowed).
+- **Known audit items deliberately left:** CSS remains desktop-first with `max-width` breakpoints; inline head/bottom scripts (theme, font preload, JSON-LD, clock, fallback) are the existing site pattern; `.cs-toc` keeps a light `backdrop-filter` blur; long-form guides still use em dashes for rhythm. These are noted, not blockers.
+
 ## Design direction
 
 - Editorial/print-catalogue structure, not a SaaS landing page.
 - **Archive (default):** Space Grotesk display, Karla working sans, sage paper, forest ink, pine accent.
 - **Gallery:** Fraunces display and italic emphasis, Karla working sans, chalk paper, near-black ink, vermilion accent.
 - **Dusk:** Playfair Display display, Karla working sans, near-black paper, warm bone, brass accent.
+- **Editorial layer (guides, services):** Archive tokens with a narrower reading measure, sticky contents, answer boxes, rate/step lists and spec-table includes. Space Grotesk headings use roman accent colour (no synthetic italics/bold); body Karla.
+- **P.S. Kadka Interior case study:** cream paper, walnut accent and Fraunces display with Karla working sans (`html.kadka` tokens); real Fraunces italic emphasis, stat band, sticky section TOC and measured-score table.
 - **THRYD. case study:** Archivo Black, Cormorant Garamond and Inter on bone, ink and signal red.
 - **Hotel Pinewake concept:** Fraunces and Karla on cream, olive, navy and sand.
 - **Slow Beam Coffee concept:** Fraunces and Archivo on stone/cream, coffee brown and green.
@@ -150,17 +179,27 @@ After metrics: home FCP 1.9 s, LCP 1.9 s, TBT 200 ms, CLS 0, 850 KiB; case study
 
 ```
 index.html                          Main portfolio
-assets/css/style.css                Main design system, themes and responsive rules
+assets/css/style.css                Main design system, themes, responsive rules, reading strip
+assets/css/editorial.css            Editorial layer: guides, services, PK case study
 assets/js/main.js                   Themes, nav, reveals, contact brief, clock
+services/index.html                 Services hub
+services/web-design-mumbai/index.html   Web design in Mumbai service page
+guides/index.html                   Guides hub
+guides/website-cost-mumbai/index.html   Website cost guide
+guides/seo-vs-aeo/index.html        SEO vs AEO guide
+guides/custom-coded-vs-template-website/index.html   Custom-coded vs template guide
 website-audit/index.html            Website Health Check
 assets/js/audit.js                  Scorecard, optional PageSpeed, lead handoff
+case-study/pk-kadka-interiors/index.html   P.S. Kadka Interior case study
 case-study/thryd/index.html         THRYD. case study
 case-study/thryd/case.css           Case-study layout and type specimens
 work/hotel-pinewake/                Fictional Hotel Pinewake concept (HTML/CSS/JS, images, credits)
 work/slow-beam-coffee/              Slow Beam Coffee concept (film, demo bag)
-assets/img/                         Logos, favicons, touch icons, screenshots, OG card
+assets/img/                         Logos, favicons, touch icons, screenshots, OG cards
+assets/img/case/                    Case-study captures: pk-hero/work/founder/calculator/mobile/og, thryd-hero
 assets/fonts/                       Self-hosted WOFF2 subsets, fonts.css, OFL-NOTICE.md
 robots.txt, sitemap.xml, llms.txt, 404.html   Crawl, sitemap, AI index and not-found files
+_redirects                          Cloudflare Workers 301s for folder routes
 ```
 
 ## Provenance and credits
@@ -168,9 +207,9 @@ robots.txt, sitemap.xml, llms.txt, 404.html   Crawl, sitemap, AI index and not-f
 - **Design and build:** Rishi Vijay Vishwakarma, RV2 Designs, Mumbai — [GitHub](https://github.com/rv2hex), [LinkedIn](https://www.linkedin.com/in/rv2----/).
 - **Senior developer:** Rinu Vishwakarma, RV2 Designs — [GitHub](https://github.com/RinuVishwakarma), [LinkedIn](https://www.linkedin.com/in/rinu-vishwakarma-57120a19b).
 - **Client work:** P.S. Kadka Interior (`PK_kadka_interiors`) and THRYD. — Third Eye (`THRYD`). THRYD. is a pro bono, full-scope engagement; orders are composed on the site and finished on WhatsApp, with no payment gateway.
-- **Screenshots:** live captures for P.S. Kadka Interior and THRYD.; local concept captures for Hotel Pinewake and Slow Beam Coffee. THRYD. garment cutouts and the label mark were supplied by THRYD.; contact and lookbook crops are labelled in the case study.
+- **Screenshots:** live captures for P.S. Kadka Interior and THRYD.; local concept captures for Hotel Pinewake and Slow Beam Coffee. The PK case-study figures (`assets/img/case/pk-hero.webp`, `pk-founder.webp`, `pk-work.webp`, `pk-calculator.webp`, `pk-mobile-hero.webp`, `pk-og.jpg`) are fresh captures of the live site from 23 Dec 2026; photography on that site is the studio's own project imagery, and RV2 does not claim authorship of it. THRYD. garment cutouts and the label mark were supplied by THRYD.; contact and lookbook crops are labelled in the case study.
 - **Hotel Pinewake:** fictional concept; placeholder Unsplash photography, including the contributions of Unsplash photographers credited by URL in `work/hotel-pinewake/PHOTO-CREDITS.md`. Not commissioned by or affiliated with Hotel Odisej or any real hotel. The site is not a real booking service.
 - **Slow Beam Coffee:** concept for a fictional Providence roaster; checkout is a demo that sends and charges nothing.
-- **OG images:** `assets/img/og.jpg` (1200×630) composes the four current screenshots in the Archive palette; `assets/img/case/thryd-og.jpg` is the THRYD. card.
+- **OG images:** `assets/img/og.jpg` (1200×630) composes the four current screenshots in the Archive palette; `assets/img/case/pk-og.jpg` is the P.S. Kadka case-study card; `assets/img/case/thryd-og.jpg` is the THRYD. card. The new guides/services pages reuse `og.jpg`.
 - **Fonts:** Space Grotesk, Playfair Display, Karla, Fraunces, Archivo, Archivo Black, Cormorant Garamond and Inter, self-hosted as Latin subsets under SIL OFL 1.1; see `assets/fonts/OFL-NOTICE.md`.
 - **Contact:** `rv2xx699@gmail.com`, WhatsApp `+91 99872 79570`, Mumbai (Kandivali West). Instagram [@rv2designs](https://www.instagram.com/rv2designs/), GitHub [rv2hex](https://github.com/rv2hex).
